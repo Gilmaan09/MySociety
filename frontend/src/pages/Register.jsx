@@ -79,7 +79,7 @@ export default function Register() {
         </Link>
 
         <strong className="login-brand">
-          Socio<span>Hub</span>
+          My<span>Society</span>
         </strong>
 
         <p className="page-kicker">
@@ -272,5 +272,5 @@ export default function Register() {
 //     }
 //   }
 
-//   return <main className="login-page"><div className="login-card register-card"><strong className="login-brand">Socio<span>Hub</span></strong><p className="page-kicker">Join your community</p><h1>Create account</h1><p>Choose your role. Owners and tenants can register directly; admins need the private setup key.</p>{error && <div className="form-error">{error}</div>}<form onSubmit={submit}><label>Full name<input name="name" value={form.name} onChange={updateField} required /></label><label>Email<input name="email" type="email" value={form.email} onChange={updateField} required /></label><label>Phone<input name="phone" value={form.phone} onChange={updateField} /></label><label>I am a<select name="role" value={form.role} onChange={updateField}><option value="OWNER">Owner</option><option value="TENANT">Tenant</option><option value="ADMIN">Admin</option></select></label>{form.role === 'ADMIN' && <label>Admin setup key<input name="adminSetupKey" type="password" value={form.adminSetupKey} onChange={updateField} required /></label>}<label>Password<input name="password" type="password" minLength="6" value={form.password} onChange={updateField} required /></label><button className="primary-button" type="submit">Create account</button></form><p className="login-switch">Already have an account? <Link to="/login">Sign in</Link></p></div></main>
+//   return <main className="login-page"><div className="login-card register-card"><strong className="login-brand">My<span>Society</span></strong><p className="page-kicker">Join your community</p><h1>Create account</h1><p>Choose your role. Owners and tenants can register directly; admins need the private setup key.</p>{error && <div className="form-error">{error}</div>}<form onSubmit={submit}><label>Full name<input name="name" value={form.name} onChange={updateField} required /></label><label>Email<input name="email" type="email" value={form.email} onChange={updateField} required /></label><label>Phone<input name="phone" value={form.phone} onChange={updateField} /></label><label>I am a<select name="role" value={form.role} onChange={updateField}><option value="OWNER">Owner</option><option value="TENANT">Tenant</option><option value="ADMIN">Admin</option></select></label>{form.role === 'ADMIN' && <label>Admin setup key<input name="adminSetupKey" type="password" value={form.adminSetupKey} onChange={updateField} required /></label>}<label>Password<input name="password" type="password" minLength="6" value={form.password} onChange={updateField} required /></label><button className="primary-button" type="submit">Create account</button></form><p className="login-switch">Already have an account? <Link to="/login">Sign in</Link></p></div></main>
 // }

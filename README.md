@@ -1,6 +1,6 @@
-# 🏘️ SocioHub – Society Management Platform
+# 🏘️ MySociety – Society Management Platform
 
-A full-stack application for managing the everyday operations of a residential society. SocioHub gives administrators, residents, and watchmen dedicated workspaces for society operations, maintenance, community updates, and visitor handling.
+A full-stack application for managing the everyday operations of a residential society. MySociety gives administrators, residents, and watchmen dedicated workspaces for society operations, maintenance, community updates, and visitor handling.
 
 ---
 

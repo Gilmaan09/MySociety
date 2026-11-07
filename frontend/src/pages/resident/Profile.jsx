@@ -147,7 +147,7 @@ export default function Profile() {
           </p>
         ) : (
           <p>
-            Change your password to keep your SocioHub account secure.
+            Change your password to keep your MySociety account secure.
           </p>
         )}
 

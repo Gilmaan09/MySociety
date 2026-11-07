@@ -51,7 +51,7 @@ export default function BillDetails() {
         key: orderResult.keyId,
         amount: orderResult.order.amount,
         currency: orderResult.order.currency,
-        name: society?.name || 'SocioHub',
+        name: society?.name || 'MySociety',
         description: `Maintenance bill · ${bill.billingPeriod}`,
         order_id: orderResult.order.id,
         prefill: {
@@ -141,7 +141,7 @@ export default function BillDetails() {
           </div>
         </section> : <div className="bill-payment-note"><strong>Secure online payment</strong><span>Amount payable: {money(bill.totalAmount)}</span><span>Your bill is marked paid only after Razorpay confirms the captured payment.</span></div>}
 
-        <footer className="document-footer"><span>This is a computer-generated {payment ? 'receipt' : 'bill'} from SocioHub.</span><button type="button" className="secondary-button receipt-print-button" onClick={() => window.print()}>Download PDF</button></footer>
+        <footer className="document-footer"><span>This is a computer-generated {payment ? 'receipt' : 'bill'} from MySociety.</span><button type="button" className="secondary-button receipt-print-button" onClick={() => window.print()}>Download PDF</button></footer>
         {!payment && bill.status !== 'PAID' && <button type="button" className="primary-button payment-placeholder" onClick={payNow} disabled={paying}>{paying ? 'Opening secure checkout…' : `Pay ${money(bill.totalAmount)}`}</button>}
       </article>}
     </section>

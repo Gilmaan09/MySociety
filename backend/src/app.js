@@ -37,7 +37,7 @@ function createApp() {
   app.get('/api/health', (request, response) => {
     response.json({
       status: 'ok',
-      service: 'sociohub-backend',
+      service: 'mysociety-backend',
     })
   })
 

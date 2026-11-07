@@ -24,9 +24,9 @@ export default function HomePage() {
         </div>
 
         <header className="home-header">
-          <Link className="home-logo" to="/" aria-label="SocioHub home">
+          <Link className="home-logo" to="/" aria-label="MySociety home">
             <span className="home-logo-mark">S</span>
-            <span>Socio<span>Hub</span></span>
+            <span>My<span>Society</span></span>
           </Link>
           <nav className="home-nav" aria-label="Main navigation">
             <a href="#community">For communities</a>
@@ -40,7 +40,7 @@ export default function HomePage() {
 
         <div className="hero-content" id="community">
           <p className="home-eyebrow"><span /> A better-connected community</p>
-          <h1 id="home-title">SocioHub</h1>
+          <h1 id="home-title">MySociety</h1>
           <p className="hero-description">A thoughtful home for everything happening in your society.</p>
           <p className="hero-supporting">From your front gate to your own front door, stay in step with the people and place you call home.</p>
           <div className="hero-actions">
@@ -58,14 +58,14 @@ export default function HomePage() {
           <p className="home-eyebrow">Life, in good order</p>
           <h2>Your whole community.<br />A little closer.</h2>
         </div>
-        <p className="band-copy">SocioHub brings residents and the people who care for their community into one clear, dependable place, so the small things stay simple and important things don’t get missed.</p>
+        <p className="band-copy">MySociety brings residents and the people who care for their community into one clear, dependable place, so the small things stay simple and important things don’t get missed.</p>
         <div className="community-stats">
           {communityStats.map((stat) => <div className="community-stat" key={stat.value}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
         </div>
       </section>
 
       <section className="home-footer">
-        <Link className="home-logo" to="/" aria-label="SocioHub home"><span className="home-logo-mark">S</span><span>Socio<span>Hub</span></span></Link>
+        <Link className="home-logo" to="/" aria-label="MySociety home"><span className="home-logo-mark">M</span><span>My<span>Society</span></span></Link>
         <p>Made for the place you call home.</p>
         <div><Link to="/login">Sign in</Link><Link to="/register">Create account</Link></div>
       </section>

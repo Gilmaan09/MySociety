@@ -193,7 +193,7 @@ const [loadingSociety, setLoadingSociety] = useState(true)
         ) : (
           <p>
             Change your password to keep your
-            SocioHub account secure.
+            MySociety account secure.
           </p>
         )}
 

@@ -13,7 +13,7 @@ export default function WatchmanLayout() {
         <div className="watchman-brand">
           <span className="brand-mark">S</span>
           <span>
-            Socio<span>Hub</span>
+            My<span>Society</span>
           </span>
         </div>
 

@@ -246,7 +246,7 @@ function DashboardHome() {
         <header className="topbar">
           <div className="mobile-brand">
             <span className="brand-mark">S</span>
-            SocioHub
+            MySociety
           </div>
 
           <div className="topbar-actions">

@@ -168,7 +168,7 @@ async function processWebhook(rawBody, signature) {
   if (!providerPayment?.order_id || !providerPayment?.id) return { error: 'Invalid payment event' }
   const payment = await Payment.findOne({ gatewayOrderId: providerPayment.order_id, status: { $ne: 'FAILED' } })
   if (!payment || providerPayment.amount !== Math.round(payment.amount * 100) || providerPayment.currency !== 'INR') {
-    return { error: 'Payment order does not match a pending SocioHub bill' }
+    return { error: 'Payment order does not match a pending MySociety bill' }
   }
   const resident = await require('../models/User').findById(payment.residentId)
   if (!resident) return { error: 'Resident account not found' }

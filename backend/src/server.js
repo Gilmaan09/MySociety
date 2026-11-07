@@ -8,7 +8,7 @@ async function startServer() {
   await connectDB()
 
   app.listen(port, () => {
-    console.log(`SocioHub backend listening on http://localhost:${port}`)
+    console.log(`MySociety backend listening on http://localhost:${port}`)
   })
 }
 

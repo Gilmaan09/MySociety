@@ -76,7 +76,7 @@ if (result.user.role === 'ADMIN') {
         </Link>
 
         <strong className="login-brand">
-          Socio<span>Hub</span>
+          My<span>Society</span>
         </strong>
 
         <p className="page-kicker">
@@ -145,7 +145,7 @@ if (result.user.role === 'ADMIN') {
         </form>
 
         <p className="login-switch">
-          New to SocioHub?{' '}
+          New to MySociety?{' '}
           <Link to="/register">
             Create an account
           </Link>

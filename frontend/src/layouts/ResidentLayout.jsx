@@ -6,7 +6,7 @@ export default function ResidentLayout() {
     <div className="resident-layout-shell">
       <header className="resident-topbar">
         <strong>
-          Socio<span>Hub</span>
+          My<span>Society</span>
         </strong>
 
         <nav>

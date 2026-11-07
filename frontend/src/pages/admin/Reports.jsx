@@ -57,7 +57,7 @@ export default function Reports() {
     const url = URL.createObjectURL(new Blob([`\uFEFF${content}`], { type: 'text/csv;charset=utf-8' }))
     const link = document.createElement('a')
     link.href = url
-    link.download = `sociohub-${activeTab.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-')}-${appliedRange.from}-to-${appliedRange.to}.csv`
+    link.download = `mysociety-${activeTab.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-')}-${appliedRange.from}-to-${appliedRange.to}.csv`
     link.click()
     URL.revokeObjectURL(url)
   }
