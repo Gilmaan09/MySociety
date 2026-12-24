@@ -16,6 +16,7 @@ A full-stack application for managing the everyday operations of a residential s
 - Review complaints and publish announcements.
 - View reports for maintenance, income and expenses, complaints, and watchman attendance.
 - Manage the administrator profile and password.
+- Reset forgotten passwords using a one-time code sent to the registered email address.
 
 ### 🏠 Resident & Tenant Workspace
 
@@ -172,7 +173,11 @@ MONGODB_URI=mongodb://127.0.0.1:27017/sociohub
 JWT_SECRET=replace-with-a-long-random-secret
 JWT_EXPIRES_IN=7d
 CORS_ORIGIN=http://localhost:5173
+MAIL_USER=your-gmail-address@gmail.com
+MAIL_PASSWORD=your-16-character-google-app-password
 ```
+
+For Gmail, enable 2-Step Verification, create an App Password in your Google Account, and put it in `MAIL_PASSWORD`; do not use your normal Google password. Gmail's SMTP host and secure port are the defaults. For another email provider, also set `MAIL_HOST` and `MAIL_PORT`. Keep these credentials private.
 
 Install dependencies and start the API:
 
@@ -222,10 +227,19 @@ Choose **Create account** on the sign-in page to register a society and its firs
 | `RAZORPAY_KEY_ID` | Razorpay test or live key ID. |
 | `RAZORPAY_KEY_SECRET` | Private Razorpay API key secret; backend only. |
 | `RAZORPAY_WEBHOOK_SECRET` | Secret configured for the Razorpay webhook endpoint. |
+| `MAIL_HOST` | Optional SMTP hostname; defaults to `smtp.gmail.com`. |
+| `MAIL_PORT` | Optional SMTP port; defaults to `465` (implicit TLS). |
+| `MAIL_USER` | SMTP sender account address. |
+| `MAIL_PASSWORD` | SMTP password; for Gmail, use a Google App Password. |
+| `MAIL_FROM` | Optional sender name and address; defaults to `MAIL_USER`. |
 
 For Atlas, use the connection string from your cluster and keep it private. Environment files are excluded from Git. Never commit database credentials or JWT secrets. Frontend variables beginning with `VITE_` are bundled into the browser and must not contain secrets.
 
 ---
+
+### Uploaded Images
+
+Complaint and announcement images accept JPEG, PNG, WebP, and GIF files up to 5 MB. Files are stored under `backend/uploads/images` and are served only to authenticated users in the same society. Keep this directory on persistent storage and include it in backups when deploying; it is excluded from Git.
 
 ## 🔌 API Overview
 
@@ -233,7 +247,7 @@ The Express API is mounted under `/api`.
 
 | Endpoint | Purpose |
 | --- | --- |
-| `/api/auth` | Society registration, sign-in, current user, profile, and password change. |
+| `/api/auth` | Society registration, sign-in, password reset by email OTP, current user, profile, and password change. |
 | `/api/societies` | Society details. |
 | `/api/wings`, `/api/flats`, `/api/parking` | Society structure and parking assignments. |
 | `/api/residents`, `/api/watchmen` | Resident and watchman account management. |

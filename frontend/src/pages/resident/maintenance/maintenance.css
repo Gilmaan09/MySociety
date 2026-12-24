@@ -1,7 +1,44 @@
 .resident-bill-list {
-    max-width: 780px;
+    max-width: 900px;
     display: grid;
-    gap: 10px;
+    gap: 9px;
+}
+
+.resident-bill-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+    max-width: 900px;
+    margin: 0 0 18px;
+}
+
+.resident-bill-summary article {
+    display: grid;
+    gap: 7px;
+    min-height: 78px;
+    align-content: center;
+    padding: 13px 16px;
+    border: 1px solid #e9e7e1;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.resident-bill-summary article:last-child {
+    border-color: #e8efe9;
+    background: #f7fbf8;
+}
+
+.resident-bill-summary span {
+    color: #899094;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.resident-bill-summary strong {
+    color: #315d49;
+    font-size: 20px;
+    overflow-wrap: anywhere;
 }
 
 .resident-bill {
@@ -11,20 +48,24 @@
     gap: 20px;
     padding: 18px 20px;
     border: 1px solid #ebe9e5;
-    border-radius: 9px;
+    border-radius: 8px;
     color: inherit;
     background: #fff;
     text-decoration: none;
+    transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
 }
 
 .resident-bill:hover {
-    border-color: #ef715d;
+    transform: translateY(-1px);
+    border-color: #d8d4cb;
+    box-shadow: 0 8px 20px rgba(36, 49, 61, .06);
 }
 
 .resident-bill>div:last-child {
     display: flex;
     align-items: center;
     gap: 15px;
+    text-align: right;
 }
 
 .resident-bill strong {
@@ -114,6 +155,27 @@
 .payment-receipt span {
     color: #6b927a;
     font-size: 10px;
+}
+
+@media (max-width: 600px) {
+    .resident-bill-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .resident-bill-summary article:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .resident-bill {
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    .resident-bill>div:last-child {
+        align-items: flex-end;
+        flex-direction: column;
+        gap: 8px;
+    }
 }
 
 .maintenance-document {

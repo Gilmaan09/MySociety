@@ -13,7 +13,7 @@ async function createComplaint(user, data) {
   const flat = await Flat.exists({ _id: user.flatId, societyId: user.societyId })
   if (!flat) return { error: 'Your assigned flat was not found' }
 
-  const complaint = await Complaint.create({ ...data, societyId: user.societyId, flatId: user.flatId, residentId: user._id, complaintNumber: complaintNumber() })
+  const complaint = await Complaint.create({ ...data, status: 'IN_PROGRESS', societyId: user.societyId, flatId: user.flatId, residentId: user._id, complaintNumber: complaintNumber() })
   await notifySocietyAdmins(user.societyId, {
     societyId: user.societyId,
     type: 'NEW_COMPLAINT',
@@ -46,7 +46,7 @@ async function findResidentComplaint(user, id) {
 }
 
 async function listAdminComplaints(societyId, query = {}) {
-  const filter = { societyId }
+  const filter = { societyId, status: { $nin: ['RESOLVED', 'CLOSED'] } }
   if (query.status) filter.status = query.status
   if (query.priority) filter.priority = query.priority
   return populateComplaint(Complaint.find(filter).sort({ createdAt: -1 }))
@@ -62,7 +62,7 @@ async function updateAdminComplaint(societyId, id, data) {
     return before !== after
   })
   Object.assign(complaint, data)
-  if (data.status === 'RESOLVED') complaint.resolvedAt = new Date()
+  if (['RESOLVED', 'CLOSED'].includes(data.status)) complaint.resolvedAt = new Date()
   await complaint.save()
 
   if (changedFields.length > 0) {

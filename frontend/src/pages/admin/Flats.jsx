@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ManagementStats from '../../components/admin/ManagementStats'
 import FlatCard from '../../components/society/FlatCard'
 import { structureApi } from '../../services/api'
 import './admin.css'
@@ -122,8 +123,10 @@ export default function Flats() {
     }
   }
 
+  const assignedFlatCount = flats.filter((flat) => flat.ownerId || flat.tenantId).length
+
   return (
-    <section className="admin-page">
+    <section className="admin-page management-page">
 
       <header className="admin-header">
         <div>
@@ -146,6 +149,8 @@ export default function Flats() {
           {error}
         </p>
       )}
+
+      <ManagementStats items={[{ label: 'Homes', value: flats.length }, { label: 'Wings', value: wings.length }, { label: 'Occupied', value: assignedFlatCount }]} />
 
 
       <div className="admin-layout">

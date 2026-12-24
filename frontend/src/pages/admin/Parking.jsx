@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ManagementStats from '../../components/admin/ManagementStats'
 import ParkingCard from '../../components/society/ParkingCard'
 import { structureApi } from '../../services/api'
 import './admin.css'
@@ -11,6 +12,8 @@ export default function Parking() {
   const [form, setForm] = useState(emptyParking)
   const [editingId, setEditingId] = useState(null)
   const [error, setError] = useState('')
+  const availableCount = parking.filter((slot) => slot.status === 'AVAILABLE').length
+  const assignedCount = parking.filter((slot) => slot.flatId).length
 
   async function loadData() { try { const [parkingResult, flatResult] = await Promise.all([structureApi.getParking(), structureApi.getFlats()]); setParking(parkingResult.parking); setFlats(flatResult.flats) } catch (requestError) { setError(requestError.message) } }
   useEffect(() => {
@@ -30,5 +33,22 @@ export default function Parking() {
   async function saveParking(event) { event.preventDefault(); setError(''); const body = { ...form, flatId: form.flatId || null }; try { if (editingId) await structureApi.updateParking(editingId, body); else await structureApi.createParking(body); setForm(emptyParking); setEditingId(null); await loadData() } catch (requestError) { setError(requestError.message) } }
   async function deleteParking(slot) { if (!window.confirm(`Delete parking ${slot.slotNumber}?`)) return; try { await structureApi.deleteParking(slot._id); await loadData() } catch (requestError) { setError(requestError.message) } }
 
-  return <section className="admin-page"><header className="admin-header"><div><p className="page-kicker">Society management</p><h1>Parking</h1><p>Track every parking slot and assign it to a registered flat.</p></div></header>{error && <p className="form-error">{error}</p>}<div className="admin-layout"><form className="admin-form" onSubmit={saveParking}><h2>{editingId ? 'Edit parking' : 'Add parking'}</h2><label>Slot number<input name="slotNumber" placeholder="P-27" value={form.slotNumber} onChange={updateField} required /></label><label>Vehicle type<select name="type" value={form.type} onChange={updateField}><option value="CAR">Car</option><option value="BIKE">Bike</option><option value="OTHER">Other</option></select></label><label>Assign to flat<select name="flatId" value={form.flatId} onChange={updateField}><option value="">Available</option>{flats.map((flat) => <option key={flat._id} value={flat._id}>{flat.number}</option>)}</select></label><label>Notes<textarea name="notes" value={form.notes} onChange={updateField} /></label><button className="primary-button" type="submit">{editingId ? 'Save parking' : 'Add parking'}</button></form><div className="card-grid">{parking.map((slot) => <ParkingCard key={slot._id} parking={slot} onEdit={editParking} onDelete={deleteParking} />)}</div></div></section>
+  return (
+    <section className="admin-page management-page">
+      <header className="admin-header"><div><p className="page-kicker">Society management</p><h1>Parking</h1><p>Track every parking slot and assign it to a registered flat.</p></div></header>
+      {error && <p className="form-error">{error}</p>}
+      <ManagementStats items={[{ label: 'Parking bays', value: parking.length }, { label: 'Available', value: availableCount }, { label: 'Assigned', value: assignedCount }]} />
+      <div className="admin-layout">
+        <form className="admin-form" onSubmit={saveParking}>
+          <h2>{editingId ? 'Edit parking' : 'Add parking'}</h2>
+          <label>Slot number<input name="slotNumber" placeholder="P-27" value={form.slotNumber} onChange={updateField} required /></label>
+          <label>Vehicle type<select name="type" value={form.type} onChange={updateField}><option value="CAR">Car</option><option value="BIKE">Bike</option><option value="OTHER">Other</option></select></label>
+          <label>Assign to flat<select name="flatId" value={form.flatId} onChange={updateField}><option value="">Available</option>{flats.map((flat) => <option key={flat._id} value={flat._id}>{flat.number}</option>)}</select></label>
+          <label>Notes<textarea name="notes" value={form.notes} onChange={updateField} /></label>
+          <button className="primary-button" type="submit">{editingId ? 'Save parking' : 'Add parking'}</button>
+        </form>
+        <div className="card-grid">{parking.map((slot) => <ParkingCard key={slot._id} parking={slot} onEdit={editParking} onDelete={deleteParking} />)}</div>
+      </div>
+    </section>
+  )
 }

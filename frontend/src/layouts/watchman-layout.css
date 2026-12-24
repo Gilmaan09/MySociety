@@ -122,11 +122,77 @@
 }
 
 @media (max-width: 768px) {
+    .watchman-shell {
+        display: block;
+    }
+
     .watchman-sidebar {
-        width: 210px;
+        width: 100%;
+        min-height: 0;
+        padding: 12px 16px 8px;
+    }
+
+    .watchman-brand {
+        margin-bottom: 10px;
+        font-size: 19px;
+    }
+
+    .watchman-label {
+        display: none;
+    }
+
+    .watchman-sidebar nav {
+        flex-direction: row;
+        gap: 4px;
+        margin: 0 -5px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+    }
+
+    .watchman-sidebar nav a {
+        flex: 0 0 auto;
+        padding: 9px 10px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .watchman-sidebar-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 7px;
+    }
+
+    .watchman-user {
+        min-width: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .watchman-signout {
+        width: auto;
+        padding: 7px 10px;
     }
 
     .watchman-content {
-        padding: 20px;
+        padding: 20px 16px;
+    }
+
+    .watchman-navbar {
+        height: 60px;
+        padding: 0 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .watchman-sidebar {
+        padding-right: 11px;
+        padding-left: 11px;
+    }
+
+    .watchman-content {
+        padding: 16px 12px;
     }
 }

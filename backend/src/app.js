@@ -16,6 +16,7 @@ const visitorRoutes = require('./routes/visitorRoutes')
 const notificationRoutes = require('./routes/notificationRoutes')
 const financeRoutes = require('./routes/financeRoutes')
 const reportsRoutes = require('./routes/reportsRoutes')
+const uploadRoutes = require('./routes/uploadRoutes')
 const { razorpayWebhook } = require('./controllers/billController')
 function createApp() {
   const app = express()
@@ -33,6 +34,7 @@ function createApp() {
   // Razorpay webhook signatures are calculated from the exact request bytes.
   app.post('/api/bills/razorpay/webhook', express.raw({ type: 'application/json' }), razorpayWebhook)
   app.use(express.json())
+  app.use('/api/uploads', uploadRoutes)
 
   app.get('/api/health', (request, response) => {
     response.json({
@@ -63,6 +65,14 @@ function createApp() {
 
   app.use((error, request, response, next) => {
     console.error(error)
+
+    if (error.status === 413) {
+      return response.status(413).json({ message: 'Image must be 5 MB or smaller' })
+    }
+
+    if (error.status === 400) {
+      return response.status(400).json({ message: error.message })
+    }
 
     if (error.code === 11000) {
       return response.status(409).json({

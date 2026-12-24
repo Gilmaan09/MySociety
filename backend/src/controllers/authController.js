@@ -1,8 +1,10 @@
 const bcrypt = require('bcryptjs')
+const crypto = require('crypto')
 
 const User = require('../models/User')
 const Society = require('../models/Society')
 const { generateToken } = require('../utils/generateToken')
+const { sendPasswordResetOtp } = require('../services/emailService')
 
 function userResponse(user) {
   return {
@@ -210,10 +212,103 @@ async function changePassword(request, response, next) {
   }
 }
 
+async function requestPasswordReset(request, response, next) {
+  try {
+    const email = request.body.email?.trim().toLowerCase()
+    if (!email) return response.status(400).json({ message: 'Email is required' })
+
+    const user = await User.findOne({ email }).select(
+      '+passwordResetOtpHash +passwordResetExpiresAt +passwordResetOtpRequestedAt +passwordResetOtpAttempts'
+    )
+    const genericMessage = 'If an account exists for this email, a password reset code has been sent.'
+    if (!user) return response.json({ message: genericMessage })
+
+    const now = new Date()
+    if (user.passwordResetOtpRequestedAt && now - user.passwordResetOtpRequestedAt < 60_000) {
+      return response.json({ message: genericMessage })
+    }
+
+    const otp = crypto.randomInt(100000, 1000000).toString()
+    user.passwordResetOtpHash = await bcrypt.hash(otp, 10)
+    user.passwordResetExpiresAt = new Date(now.getTime() + 10 * 60_000)
+    user.passwordResetOtpRequestedAt = now
+    user.passwordResetOtpAttempts = 0
+    await user.save()
+
+    try {
+      await sendPasswordResetOtp(user.email, otp)
+    } catch (error) {
+      user.passwordResetOtpHash = undefined
+      user.passwordResetExpiresAt = undefined
+      user.passwordResetOtpRequestedAt = undefined
+      user.passwordResetOtpAttempts = 0
+      await user.save()
+      return next(error)
+    }
+
+    return response.json({ message: genericMessage })
+  } catch (error) {
+    return next(error)
+  }
+}
+
+async function resetPassword(request, response, next) {
+  try {
+    const email = request.body.email?.trim().toLowerCase()
+    const otp = request.body.otp?.trim()
+    const newPassword = request.body.newPassword
+    if (!email || !otp || !newPassword) {
+      return response.status(400).json({ message: 'Email, OTP, and new password are required' })
+    }
+    if (!/^\d{6}$/.test(otp)) return response.status(400).json({ message: 'Enter the 6-digit code' })
+    if (newPassword.length < 6) {
+      return response.status(400).json({ message: 'New password must be at least 6 characters long' })
+    }
+
+    const user = await User.findOne({ email }).select(
+      '+password +passwordResetOtpHash +passwordResetExpiresAt +passwordResetOtpAttempts'
+    )
+    const invalidMessage = 'The reset code is invalid or has expired'
+    if (!user?.passwordResetOtpHash || !user.passwordResetExpiresAt || user.passwordResetExpiresAt <= new Date()) {
+      return response.status(400).json({ message: invalidMessage })
+    }
+    if (user.passwordResetOtpAttempts >= 5) {
+      user.passwordResetOtpHash = undefined
+      user.passwordResetExpiresAt = undefined
+      await user.save()
+      return response.status(400).json({ message: invalidMessage })
+    }
+
+    const matches = await bcrypt.compare(otp, user.passwordResetOtpHash)
+    if (!matches) {
+      user.passwordResetOtpAttempts += 1
+      if (user.passwordResetOtpAttempts >= 5) {
+        user.passwordResetOtpHash = undefined
+        user.passwordResetExpiresAt = undefined
+      }
+      await user.save()
+      return response.status(400).json({ message: invalidMessage })
+    }
+
+    user.password = await bcrypt.hash(newPassword, 12)
+    user.mustChangePassword = false
+    user.passwordResetOtpHash = undefined
+    user.passwordResetExpiresAt = undefined
+    user.passwordResetOtpRequestedAt = undefined
+    user.passwordResetOtpAttempts = 0
+    await user.save()
+    return response.json({ message: 'Password reset successfully. You can now sign in.' })
+  } catch (error) {
+    return next(error)
+  }
+}
+
 module.exports = {
   registerSociety,
   login,
   getCurrentUser,
   updateProfile,
   changePassword,
+  requestPasswordReset,
+  resetPassword,
 }

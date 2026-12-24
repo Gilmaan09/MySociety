@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ManagementStats from '../../components/admin/ManagementStats'
 import { structureApi } from '../../services/api'
 import './admin.css'
 
@@ -36,6 +37,8 @@ export default function Residents() {
   const [editingId, setEditingId] = useState(null)
   const [error, setError] = useState('')
   const assignedResidents = residents.filter((resident) => resident.flatId)
+  const ownerCount = residents.filter((resident) => resident.role === 'OWNER').length
+  const tenantCount = residents.filter((resident) => resident.role === 'TENANT').length
 
   async function loadResidents(nextFilters = filters) {
     try {
@@ -206,7 +209,7 @@ export default function Residents() {
   }
 
   return (
-    <section className="admin-page">
+    <section className="admin-page management-page">
 
       <header className="admin-header">
         <div>
@@ -225,6 +228,8 @@ export default function Residents() {
           {error}
         </p>
       )}
+
+      <ManagementStats items={[{ label: 'Residents', value: residents.length }, { label: 'Owners', value: ownerCount }, { label: 'Tenants', value: tenantCount }]} />
 
       <div className="resident-toolbar">
 
@@ -470,9 +475,9 @@ export default function Residents() {
 
 
                   <td>
-                    {resident.isActive
-                      ? 'Active'
-                      : 'Inactive'}
+                    <span className={`account-status ${resident.isActive ? 'active' : 'inactive'}`}>
+                      {resident.isActive ? 'Active' : 'Inactive'}
+                    </span>
                   </td>
 
 

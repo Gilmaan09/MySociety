@@ -4,10 +4,9 @@ const sections = [
   { label: 'Dashboard', to: '/admin/dashboard', icon: '⌂' },
   { label: 'Society', items: [['Society details', '/admin/society'], ['Wings', '/admin/wings'], ['Flats', '/admin/flats'], ['Parking', '/admin/parking']] },
   { label: 'Residents', to: '/admin/residents', icon: '◉' },
-  { label: 'Maintenance', items: [['Bills', '/admin/maintenance/bills'], ['Payments', '#'], ['Fines', '#']] },
+  { label: 'Maintenance', items: [['Bills', '/admin/maintenance/bills']] },
   { label: 'Finance', items: [['Income', '/admin/finance?type=INCOME'], ['Expenses', '/admin/finance?type=EXPENSE'], ['Society fund', '/admin/finance']] },
   { label: 'Complaints', to: '/admin/complaints', icon: '!' },
-  { label: 'Community', to: '#', icon: '◌' },
   { label: 'Announcements', to: '/admin/announcements', icon: '◫' },
   {
     label: 'Security',

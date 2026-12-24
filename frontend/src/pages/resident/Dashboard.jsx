@@ -89,23 +89,17 @@ export default function Dashboard() {
     announcements[0]
 
   return (
-    <section className="resident-page">
-
-      {/* ========================= */}
-      {/* WELCOME */}
-      {/* ========================= */}
-
-      <p className="page-kicker">
-        Resident space
-      </p>
-
-      <h1>
-        {getGreeting()}, {user.name || 'resident'}.
-      </h1>
-
-      <p className="resident-intro">
-        Your home and community information, all in one place.
-      </p>
+    <section className="resident-page resident-dashboard">
+      <header className="resident-welcome">
+        <div>
+          <p className="page-kicker">Resident space</p>
+          <h1>{getGreeting()}, {user.name || 'resident'}.</h1>
+          <p className="resident-intro">Your home and community information, all in one place.</p>
+        </div>
+        <Link className="resident-primary-action" to="/resident/complaints/new">
+          Raise a concern <span aria-hidden="true">→</span>
+        </Link>
+      </header>
 
 
       {/* ========================= */}
@@ -123,37 +117,19 @@ export default function Dashboard() {
       {/* HOME SUMMARY */}
       {/* ========================= */}
 
-      <div className="resident-hero">
-
-        {flat ? (
-          <>
-
-            <strong>
-              {flat.wingId?.name}-{flat.number}
-            </strong>
-
-            <span>
-              {flat.floor}
-              {flat.floor === 1
-                ? 'st'
-                : flat.floor === 2
-                  ? 'nd'
-                  : flat.floor === 3
-                    ? 'rd'
-                    : 'th'}{' '}
-              Floor · {flat.type || 'Home'}
-            </span>
-
-          </>
-        ) : (
-
+      <section className="resident-hero">
+        <span className="resident-home-mark" aria-hidden="true">S</span>
+        <div className="resident-home-copy">
+          <span className="resident-home-eyebrow">Your home</span>
+          <strong>{flat ? `${flat.wingId?.name}-${flat.number}` : 'Flat not assigned'}</strong>
           <span>
-            Your flat has not been assigned yet.
+            {flat
+              ? `${flat.floor}${flat.floor === 1 ? 'st' : flat.floor === 2 ? 'nd' : flat.floor === 3 ? 'rd' : 'th'} floor · ${flat.type || 'Home'}`
+              : 'Contact society management to connect your home.'}
           </span>
-
-        )}
-
-      </div>
+        </div>
+        {flat && <Link className="resident-home-link" to="/resident/my-flat">View flat details <span aria-hidden="true">→</span></Link>}
+      </section>
 
 
       {/* ========================= */}

@@ -40,11 +40,35 @@ export async function apiRequest(path, options = {}) {
   if (isResidentPaymentRequest) {
     // A full-page refresh would close Razorpay Checkout before the resident can finish.
     window.clearTimeout(refreshTimer)
-  } else if (method !== 'GET' && !['/auth/login', '/auth/register-society'].includes(path)) {
+  } else if (method !== 'GET' && !['/auth/login', '/auth/register-society', '/auth/forgot-password', '/auth/reset-password'].includes(path) && !path.startsWith('/complaints')) {
     scheduleRefresh()
   }
 
   return data
+}
+
+export async function uploadImage(file) {
+  const token = localStorage.getItem('sociohub_token')
+  const body = new FormData()
+  body.append('image', file)
+  const response = await fetch(`${API_URL}/uploads/images`, {
+    method: 'POST',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body,
+  })
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(data.message || 'Image upload failed')
+  return data
+}
+
+export async function loadImageSource(path) {
+  if (!path?.startsWith('/uploads/images/')) return path || ''
+  const token = localStorage.getItem('sociohub_token')
+  const response = await fetch(`${API_URL}${path}`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  })
+  if (!response.ok) throw new Error('Could not load this image')
+  return URL.createObjectURL(await response.blob())
 }
 
 export const structureApi = {
@@ -94,6 +118,7 @@ export const structureApi = {
       method: 'DELETE',
     }),
   getMyFlat: () => apiRequest('/flats/my-flat'),
+  uploadImage,
   getAdminBills: (params = '') => apiRequest(`/bills${params ? `?${params}` : ''}`),
   createBill: (body) => apiRequest('/bills', { method: 'POST', body: JSON.stringify(body) }),
   getMyBills: () => apiRequest('/bills/my'),

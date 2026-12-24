@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ManagementStats from '../../components/admin/ManagementStats'
 import { structureApi } from '../../services/api'
 import './admin.css'
 
@@ -16,6 +17,7 @@ export default function Watchmen() {
   const [editingId, setEditingId] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const activeCount = watchmen.filter((watchman) => watchman.isActive).length
 
   async function loadWatchmen() {
     try {
@@ -109,7 +111,7 @@ export default function Watchmen() {
   }
 
   return (
-    <section className="admin-page">
+    <section className="admin-page management-page">
       <header className="admin-header">
         <div>
           <p className="page-kicker">
@@ -130,6 +132,8 @@ export default function Watchmen() {
           {error}
         </p>
       )}
+
+      <ManagementStats items={[{ label: 'On roster', value: watchmen.length }, { label: 'Active', value: activeCount }]} />
 
       <div className="resident-layout">
         <form
@@ -256,9 +260,9 @@ export default function Watchmen() {
                   </td>
 
                   <td>
-                    {watchman.isActive
-                      ? 'Active'
-                      : 'Inactive'}
+                    <span className={`account-status ${watchman.isActive ? 'active' : 'inactive'}`}>
+                      {watchman.isActive ? 'Active' : 'Inactive'}
+                    </span>
                   </td>
 
                   <td>

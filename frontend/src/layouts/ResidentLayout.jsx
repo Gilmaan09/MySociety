@@ -5,11 +5,27 @@ export default function ResidentLayout() {
   return (
     <div className="resident-layout-shell">
       <header className="resident-topbar">
-        <strong>
-          My<span>Society</span>
-        </strong>
+        <div className="resident-topbar-main">
+          <strong>
+            My<span>Society</span>
+          </strong>
+          <div className="resident-header-actions">
+            <NotificationBell />
+            <button
+              className="resident-signout"
+              type="button"
+              onClick={() => {
+                localStorage.removeItem('sociohub_token')
+                localStorage.removeItem('sociohub_user')
+                window.location.href = '/login'
+              }}
+            >
+              Sign out
+            </button>
+          </div>
+        </div>
 
-        <nav>
+        <nav aria-label="Resident navigation">
           <NavLink to="/resident">
             Overview
           </NavLink>
@@ -20,10 +36,6 @@ export default function ResidentLayout() {
 
           <NavLink to="/resident/my-parking">
             Parking
-          </NavLink>
-
-          <NavLink to="/resident/about">
-            About society
           </NavLink>
 
           <NavLink to="/resident/maintenance">
@@ -53,25 +65,6 @@ export default function ResidentLayout() {
             Profile
           </NavLink>
         </nav>
-
-        <NotificationBell />
-
-        <button
-          type="button"
-          onClick={() => {
-            localStorage.removeItem(
-              'sociohub_token'
-            )
-
-            localStorage.removeItem(
-              'sociohub_user'
-            )
-
-            window.location.href = '/login'
-          }}
-        >
-          Sign out
-        </button>
       </header>
 
       <main>

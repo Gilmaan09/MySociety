@@ -39,7 +39,6 @@ import Dashboard from './pages/resident/Dashboard'
 import MyFlat from './pages/resident/MyFlat'
 import MyParking from './pages/resident/MyParking'
 import Profile from './pages/resident/Profile'
-import AboutSociety from './pages/resident/AboutSociety'
 
 import WatchmanLayout from './layouts/WatchmanLayout'
 import WatchmanDashboard from './pages/watchman/Dashboard'
@@ -761,8 +760,6 @@ function App() {
           path="my-parking"
           element={<MyParking />}
         />
-
-        <Route path="about" element={<AboutSociety />} />
 
         <Route
           path="maintenance"

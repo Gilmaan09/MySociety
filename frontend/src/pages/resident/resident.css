@@ -5,52 +5,90 @@
 }
 
 .resident-topbar {
-    display: flex;
-    align-items: center;
-    gap: 35px;
-    min-height: 68px;
     padding: 0 6%;
     border-bottom: 1px solid #ebe9e5;
     background: #fff;
 }
 
-.resident-topbar>strong {
+.resident-topbar-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1320px;
+    height: 62px;
+    margin: 0 auto;
+}
+
+.resident-topbar-main>strong {
     color: #24313d;
     font-size: 20px;
 }
 
-.resident-topbar>strong span {
+.resident-topbar-main>strong span {
     color: #ef715d;
+}
+
+.resident-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.resident-signout {
+    padding: 8px 12px;
+    border: 1px solid #e4e2de;
+    border-radius: 6px;
+    color: #68757a;
+    background: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.resident-signout:hover {
+    border-color: #ef715d;
+    color: #d85e4d;
 }
 
 .resident-topbar nav {
     display: flex;
-    gap: 20px;
-    flex: 1;
+    align-items: center;
+    gap: 4px;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding-bottom: 9px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.resident-topbar nav::-webkit-scrollbar {
+    display: none;
 }
 
 .resident-topbar nav a {
+    flex: 0 0 auto;
+    padding: 8px 11px;
+    border-radius: 6px;
     color: #7d8588;
-    font-size: 12px;
+    font-size: 11px;
+    font-weight: 650;
     text-decoration: none;
+    white-space: nowrap;
+    transition: color .15s ease, background .15s ease;
+}
+
+.resident-topbar nav a:hover {
+    color: #315d49;
+    background: #f4f7f3;
 }
 
 .resident-topbar nav a.active {
-    color: #ef715d;
+    color: #315d49;
     font-weight: 800;
-}
-
-.resident-topbar>button {
-    padding: 7px 11px;
-    border: 1px solid #e4e2de;
-    border-radius: 7px;
-    color: #68757a;
-    background: #fff;
-    font-size: 11px;
+    background: #edf5ef;
 }
 
 .resident-page {
-    max-width: 1050px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: 46px 24px 70px;
 }
@@ -70,22 +108,100 @@
 
 .resident-hero {
     display: flex;
-    align-items: baseline;
-    gap: 12px;
-    padding: 24px;
-    margin-bottom: 18px;
-    border-radius: 10px;
+    align-items: center;
+    gap: 15px;
+    min-height: 116px;
+    padding: 22px 24px;
+    margin-bottom: 17px;
+    border-radius: 8px;
     color: #fff;
-    background: #31434f;
+    background: #315d49;
 }
 
-.resident-hero strong {
-    font-size: 25px;
+.resident-home-mark {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 8px;
+    color: #315d49;
+    background: #f2d58a;
+    font-size: 21px;
+    font-weight: 800;
 }
 
-.resident-hero span {
-    color: #c9d2d2;
-    font-size: 12px;
+.resident-home-copy {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.resident-home-eyebrow {
+    color: #d4e2d9;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.resident-home-copy strong {
+    overflow-wrap: anywhere;
+    font-size: 23px;
+}
+
+.resident-home-copy > span:last-child {
+    color: #d4e2d9;
+    font-size: 11px;
+}
+
+.resident-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    padding: 9px 11px;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.resident-home-link:hover {
+    color: #315d49;
+    background: #fff;
+}
+
+.resident-welcome {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.resident-welcome .resident-intro {
+    margin-bottom: 0;
+}
+
+.resident-primary-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    padding: 11px 14px;
+    border-radius: 6px;
+    color: #fff;
+    background: #ef715d;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.resident-primary-action:hover {
+    background: #db5f4c;
 }
 
 .resident-cards {
@@ -108,7 +224,24 @@
 }
 
 .resident-cards a:hover {
-    border-color: #ef715d;
+    transform: translateY(-2px);
+    border-color: #dedbd3;
+    box-shadow: 0 12px 26px rgba(36, 49, 61, .08);
+}
+
+.resident-cards a {
+    border-top: 3px solid #ef715d;
+    border-radius: 8px;
+    box-shadow: 0 7px 19px rgba(36, 49, 61, .04);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.resident-cards a:nth-child(2) {
+    border-top-color: #6e9d7c;
+}
+
+.resident-cards a:nth-child(3) {
+    border-top-color: #d4ad50;
 }
 
 .resident-cards span,
@@ -234,19 +367,133 @@
     font-size: 11px;
 }
 
+.resident-flat-panel {
+    padding: 28px;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(36, 49, 61, .055);
+}
+
+.resident-flat-panel .property-title {
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.resident-flat-panel .property-title strong {
+    overflow-wrap: anywhere;
+}
+
+.resident-flat-panel h3 {
+    margin: 25px 0 4px;
+    color: #33454a;
+    font-size: 14px;
+}
+
+.resident-flat-panel .property-grid {
+    gap: 0 22px;
+    padding-top: 4px;
+}
+
+.resident-flat-panel .property-grid > div {
+    padding: 13px 0;
+    border-bottom: 1px solid #efeeeb;
+}
+
+.resident-flat-panel .property-grid strong {
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.resident-empty-panel {
+    border-radius: 8px;
+}
+
+.resident-parking-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+    border-top: 3px solid #6e9d7c;
+    border-radius: 8px;
+    box-shadow: 0 8px 22px rgba(36, 49, 61, .045);
+}
+
+.resident-parking-card .page-kicker {
+    margin-bottom: 8px;
+}
+
+.parking-list .resident-parking-card > strong {
+    color: #33454a;
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.resident-parking-status {
+    display: inline-flex;
+    margin-top: 10px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    color: #4d8e6d;
+    background: #e9f5ec;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: capitalize;
+}
+
+.resident-parking-status.maintenance {
+    color: #a3655d;
+    background: #fff0ed;
+}
+
+.resident-parking-card p:last-child {
+    margin: 13px 0 0;
+    color: #788187;
+    font-size: 11px;
+}
+
+.relationship-box {
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid #e8e4df;
+}
+
+.relationship-box span {
+    color: #81898d;
+    font-size: 10px;
+}
+
+.relationship-box strong {
+    color: #315d49;
+    font-size: 15px;
+}
+
 @media (max-width: 700px) {
     .resident-topbar {
-        gap: 15px;
-        padding: 0 18px;
+        padding: 0 14px;
+    }
+
+    .resident-topbar-main {
+        height: 58px;
     }
 
     .resident-topbar nav {
-        gap: 10px;
-        overflow: auto;
+        gap: 2px;
+        margin: 0 -4px;
+        padding-bottom: 8px;
     }
 
-    .resident-topbar>button {
-        display: none;
+    .resident-topbar nav a {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .resident-header-actions {
+        gap: 8px;
+    }
+
+    .resident-signout {
+        padding: 7px 9px;
+        font-size: 10px;
     }
 
     .resident-page {
@@ -263,12 +510,39 @@
     }
 
     .resident-hero {
-        display: block;
+        align-items: flex-start;
+        padding: 18px;
     }
 
-    .resident-hero span {
-        display: block;
-        margin-top: 5px;
+    .resident-home-copy strong {
+        font-size: 19px;
+    }
+
+    .resident-home-link {
+        align-self: center;
+        padding: 8px;
+        font-size: 0;
+    }
+
+    .resident-home-link span {
+        font-size: 13px;
+    }
+
+    .resident-flat-panel {
+        padding: 20px;
+    }
+
+    .resident-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .resident-primary-action {
+        align-self: flex-start;
+    }
+
+    .resident-bill-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
 }

@@ -29,7 +29,7 @@ export default function MyFlat() {
         : user.role || 'Resident'
 
   return (
-    <section className="resident-page">
+    <section className="resident-page resident-property-page">
 
       <p className="page-kicker">
         Your property
@@ -54,7 +54,7 @@ export default function MyFlat() {
         <>
           {/* Flat overview */}
 
-          <div className="detail-panel">
+          <div className="detail-panel resident-flat-panel">
 
             <div className="property-title">
               <strong>
@@ -164,7 +164,7 @@ export default function MyFlat() {
       )}
 
       {!flat && !error && (
-        <div className="detail-panel">
+        <div className="detail-panel resident-empty-panel">
           <p className="empty-state">
             Your flat has not been assigned yet.
           </p>
