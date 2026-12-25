@@ -89,7 +89,16 @@
     margin: 0 auto;
 }
 
-.announcement-success { max-width: 1180px; margin: 0 auto 18px; padding: 12px 15px; border: 1px solid #cbe5d0; border-radius: 8px; color: #28613b; background: #edf8ef; font-size: 13px; }
+.announcement-success {
+    max-width: 1180px;
+    margin: 0 auto 18px;
+    padding: 12px 15px;
+    border: 1px solid #cbe5d0;
+    border-radius: 8px;
+    color: #28613b;
+    background: #edf8ef;
+    font-size: 13px;
+}
 
 .announcement-detail {
     max-width: 700px;

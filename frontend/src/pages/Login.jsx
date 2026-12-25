@@ -40,29 +40,29 @@ export default function Login() {
         )
       }
 
-   // Force residents to change their temporary password
-if (
-  (result.user.role === 'OWNER' ||
-    result.user.role === 'TENANT') &&
-  result.user.mustChangePassword
-) {
-  navigate('/resident/profile?changePassword=1')
-  return
-}
+      // Force residents to change their temporary password
+      if (
+        (result.user.role === 'OWNER' ||
+          result.user.role === 'TENANT') &&
+        result.user.mustChangePassword
+      ) {
+        navigate('/resident/profile?changePassword=1')
+        return
+      }
 
-// Redirect according to role
-if (result.user.role === 'ADMIN') {
-  navigate('/admin/dashboard')
-} else if (
-  result.user.role === 'OWNER' ||
-  result.user.role === 'TENANT'
-) {
-  navigate('/resident')
-} else if (result.user.role === 'WATCHMAN') {
-  navigate('/watchman')
-} else {
-  navigate('/')
-}
+      // Redirect according to role
+      if (result.user.role === 'ADMIN') {
+        navigate('/admin/dashboard')
+      } else if (
+        result.user.role === 'OWNER' ||
+        result.user.role === 'TENANT'
+      ) {
+        navigate('/resident')
+      } else if (result.user.role === 'WATCHMAN') {
+        navigate('/watchman')
+      } else {
+        navigate('/')
+      }
 
     } catch (requestError) {
       setError(requestError.message)

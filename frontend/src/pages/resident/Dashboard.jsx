@@ -198,16 +198,16 @@ export default function Dashboard() {
           <strong>
             {pendingBill
               ? `₹${pendingBill.totalAmount.toLocaleString(
-                  'en-IN'
-                )}`
+                'en-IN'
+              )}`
               : 'No dues'}
           </strong>
 
           <small>
             {pendingBill
               ? `Due ${new Date(
-                  pendingBill.dueDate
-                ).toLocaleDateString('en-IN')}`
+                pendingBill.dueDate
+              ).toLocaleDateString('en-IN')}`
               : 'All maintenance bills are clear'}
           </small>
 

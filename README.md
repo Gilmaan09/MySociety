@@ -191,19 +191,15 @@ The API runs on `http://localhost:4000` by default. Verify it at `http://localho
 
 ### 3. Configure and start the frontend
 
-In another terminal, from the repository root, create `frontend/.env`:
-
-```dotenv
-VITE_API_URL=http://localhost:4000/api
-```
-
-Then install dependencies and start Vite:
+For local development, Vite proxies API requests through the same host and port as the frontend. You do not need a `frontend/.env` file. Start Vite with:
 
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+
+To test on a phone or tablet on the same Wi-Fi, open the Network URL printed by Vite (for example, `http://192.168.1.20:5173`). Allow Node/Vite through the computer's private-network firewall if prompted. For production, set `VITE_API_URL` to the deployed API URL before building the frontend.
 
 Open the local URL shown by Vite, usually `http://localhost:5173`.
 

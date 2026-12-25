@@ -44,6 +44,33 @@
     font-weight: 700;
 }
 
+.resident-menu-toggle,
+.resident-mobile-menu-heading,
+.resident-mobile-signout,
+.resident-drawer-backdrop {
+    display: none;
+}
+
+.resident-menu-toggle {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    place-content: center;
+    gap: 4px;
+    border: 1px solid #e4e2de;
+    border-radius: 6px;
+    color: #465650;
+    background: #fff;
+}
+
+.resident-menu-toggle span {
+    display: block;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+}
+
 .resident-signout:hover {
     border-color: #ef715d;
     color: #d85e4d;
@@ -149,7 +176,7 @@
     font-size: 23px;
 }
 
-.resident-home-copy > span:last-child {
+.resident-home-copy>span:last-child {
     color: #d4e2d9;
     font-size: 11px;
 }
@@ -393,7 +420,7 @@
     padding-top: 4px;
 }
 
-.resident-flat-panel .property-grid > div {
+.resident-flat-panel .property-grid>div {
     padding: 13px 0;
     border-bottom: 1px solid #efeeeb;
 }
@@ -422,7 +449,7 @@
     margin-bottom: 8px;
 }
 
-.parking-list .resident-parking-card > strong {
+.parking-list .resident-parking-card>strong {
     color: #33454a;
     font-size: 23px;
     overflow-wrap: anywhere;
@@ -467,7 +494,7 @@
     font-size: 15px;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
     .resident-topbar {
         padding: 0 14px;
     }
@@ -477,14 +504,77 @@
     }
 
     .resident-topbar nav {
-        gap: 2px;
-        margin: 0 -4px;
-        padding-bottom: 8px;
+        position: fixed;
+        z-index: 1001;
+        inset: 0 auto 0 0;
+        display: flex;
+        width: min(84vw, 320px);
+        max-width: 100vw;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+        margin: 0;
+        padding: 16px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        background: #fff;
+        box-shadow: 12px 0 34px rgba(31, 42, 38, .14);
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition: transform .2s ease, visibility .2s ease;
+    }
+
+    .resident-topbar nav.is-open {
+        transform: translateX(0);
+        visibility: visible;
     }
 
     .resident-topbar nav a {
-        padding: 8px 10px;
-        font-size: 10px;
+        flex: 0 0 auto;
+        padding: 11px 12px;
+        font-size: 12px;
+    }
+
+    .resident-mobile-menu-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        padding: 0 4px 13px;
+        border-bottom: 1px solid #ebe9e5;
+    }
+
+    .resident-mobile-menu-heading strong {
+        color: #24313d;
+        font-size: 19px;
+    }
+
+    .resident-mobile-menu-heading strong span {
+        color: #ef715d;
+    }
+
+    .resident-mobile-menu-heading button {
+        width: 34px;
+        height: 34px;
+        border: 1px solid #e4e2de;
+        border-radius: 50%;
+        color: #68757a;
+        background: #fff;
+        font-size: 21px;
+    }
+
+    .resident-mobile-signout {
+        display: block;
+        width: 100%;
+        margin-top: auto;
+        padding: 11px 12px;
+        border: 0;
+        border-top: 1px solid #ebe9e5;
+        color: #8b615a;
+        background: #fff;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 700;
     }
 
     .resident-header-actions {
@@ -492,8 +582,20 @@
     }
 
     .resident-signout {
-        padding: 7px 9px;
-        font-size: 10px;
+        display: none;
+    }
+
+    .resident-menu-toggle {
+        display: grid;
+    }
+
+    .resident-drawer-backdrop {
+        position: fixed;
+        z-index: 1000;
+        inset: 0;
+        display: block;
+        border: 0;
+        background: rgba(25, 36, 31, .4);
     }
 
     .resident-page {
@@ -546,21 +648,22 @@
     }
 
 }
+
 .relationship-box {
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid #e8e4df;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e8e4df;
 }
 
 .relationship-box span {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 0.82rem;
-  color: #718096;
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+    color: #718096;
 }
 
 .relationship-box strong {
-  display: block;
-  font-size: 1.25rem;
-  color: #17324d;
+    display: block;
+    font-size: 1.25rem;
+    color: #17324d;
 }

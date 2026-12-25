@@ -191,7 +191,7 @@
     font-size: 20px;
 }
 
-.society-editor-heading > p:last-child {
+.society-editor-heading>p:last-child {
     margin: 0;
     color: #858b8d;
     font-size: 12px;
@@ -303,7 +303,7 @@
     border-top: 1px solid #eeece7;
 }
 
-.society-preview-stats div + div {
+.society-preview-stats div+div {
     padding-left: 18px;
     border-left: 1px solid #eeece7;
 }

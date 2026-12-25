@@ -94,12 +94,12 @@ export default function MyFlat() {
                 <strong>
                   {flat.floor !== undefined
                     ? `${flat.floor}${flat.floor === 1
-                        ? 'st'
-                        : flat.floor === 2
-                          ? 'nd'
-                          : flat.floor === 3
-                            ? 'rd'
-                            : 'th'} Floor`
+                      ? 'st'
+                      : flat.floor === 2
+                        ? 'nd'
+                        : flat.floor === 3
+                          ? 'rd'
+                          : 'th'} Floor`
                     : '-'}
                 </strong>
               </div>
@@ -149,15 +149,15 @@ export default function MyFlat() {
 
 
             {/* Current user's relationship */}
-<div className="relationship-box">
-  <span>
-    Your relationship with this flat
-  </span>
+            <div className="relationship-box">
+              <span>
+                Your relationship with this flat
+              </span>
 
-  <strong>
-    {roleLabel}
-  </strong>
-</div>
+              <strong>
+                {roleLabel}
+              </strong>
+            </div>
 
           </div>
         </>
