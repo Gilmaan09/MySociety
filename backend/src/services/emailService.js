@@ -15,7 +15,7 @@ async function sendPasswordResetOtp(email, otp) {
         host: mailHost,
         port: mailPort,
         secure: mailPort === 465,
-        auth: { user: MAIL_USER, pass: MAIL_PASSWORD },
+        auth: { user: MAIL_USER, pass: MAIL_PASSWORD.replace(/\s/g, '') },
     })
 
     try {
@@ -25,10 +25,32 @@ async function sendPasswordResetOtp(email, otp) {
             subject: 'Your SocioHub password reset code',
             text: `Your SocioHub password reset code is ${otp}. It expires in 10 minutes. If you did not request this, you can ignore this email.`,
         })
-    } catch {
-        const error = new Error('Password reset email could not be sent right now. Please try again later.')
-        error.status = 503
-        throw error
+    } catch (error) {
+        console.error('Password reset email delivery failed', {
+            message: error.message,
+            code: error.code,
+            command: error.command,
+            syscall: error.syscall,
+            address: error.address,
+            port: error.port,
+            responseCode: error.responseCode,
+            cause: error.cause && {
+                message: error.cause.message,
+                code: error.cause.code,
+                syscall: error.cause.syscall,
+                address: error.cause.address,
+                port: error.cause.port,
+            },
+        })
+        const emailError = new Error('Password reset email could not be sent right now. Please try again later.')
+        emailError.status = 503
+        emailError.smtpCode = error.code
+        emailError.smtpCommand = error.command
+        emailError.smtpResponseCode = error.responseCode
+        emailError.smtpMessage = error.message
+        emailError.smtpAddress = error.address
+        emailError.smtpPort = error.port
+        throw emailError
     }
 }
 
