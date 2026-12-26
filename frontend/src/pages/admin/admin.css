@@ -227,6 +227,60 @@
     font-size: 12px;
 }
 
+.society-payment-settings {
+    display: grid;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid #e8e6df;
+}
+
+.society-payment-settings .card-kicker {
+    margin: 0;
+}
+
+.society-payment-settings small {
+    color: #64748b;
+    line-height: 1.45;
+}
+
+.society-upi-qr-preview {
+    width: 148px;
+    height: 148px;
+    object-fit: contain;
+    padding: 8px;
+    border: 1px solid #e7e2df;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.society-qr-preview-wrap {
+    position: relative;
+    width: fit-content;
+}
+
+.society-qr-remove {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #ded8d4;
+    border-radius: 50%;
+    color: #34424a;
+    background: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.society-qr-remove:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
 .society-preview {
     overflow: hidden;
     border: 1px solid #e8e6df;

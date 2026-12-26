@@ -33,12 +33,12 @@ export async function apiRequest(path, options = {}) {
     throw error
   }
 
-  const isResidentPaymentRequest =
-    path === '/bills/my/payment/verify' ||
-    /^\/bills\/my\/[^/]+\/pay\/order$/.test(path)
+  const isHandledWithoutPageReload =
+    /^\/bills\/my\/[^/]+\/pay\/upi-reference$/.test(path) ||
+    /^\/societies\/[^/]+\/payment-qr$/.test(path)
 
-  if (isResidentPaymentRequest) {
-    // A full-page refresh would close Razorpay Checkout before the resident can finish.
+  if (isHandledWithoutPageReload) {
+    // Preserve the bill screen while payment continues in an external UPI app.
     window.clearTimeout(refreshTimer)
   } else if (method !== 'GET' && !['/auth/login', '/auth/register-society', '/auth/forgot-password', '/auth/reset-password'].includes(path) && !path.startsWith('/complaints')) {
     scheduleRefresh()
@@ -78,6 +78,7 @@ export const structureApi = {
   setOpeningBalance: (body) => apiRequest('/finance/opening-balance', { method: 'POST', body: JSON.stringify(body) }),
   createFinanceTransaction: (body) => apiRequest('/finance/transactions', { method: 'POST', body: JSON.stringify(body) }),
   getSociety: (id) => apiRequest(`/societies/${id}`),
+  removeSocietyQr: (id) => apiRequest(`/societies/${id}/payment-qr`, { method: 'DELETE' }),
   getMySociety: () =>
     apiRequest('/societies/my-society'),
   updateSociety: (id, body) => apiRequest(`/societies/${id}`, { method: 'PUT', body: JSON.stringify(body) }),
@@ -123,8 +124,8 @@ export const structureApi = {
   createBill: (body) => apiRequest('/bills', { method: 'POST', body: JSON.stringify(body) }),
   getMyBills: () => apiRequest('/bills/my'),
   getMyBill: (id) => apiRequest(`/bills/my/${id}`),
-  createMyBillPaymentOrder: (id) => apiRequest(`/bills/my/${id}/pay/order`, { method: 'POST' }),
-  verifyMyBillPayment: (details) => apiRequest('/bills/my/payment/verify', { method: 'POST', body: JSON.stringify(details) }),
+  submitMyBillUpiReference: (id, upiReference) => apiRequest(`/bills/my/${id}/pay/upi-reference`, { method: 'POST', body: JSON.stringify({ upiReference }) }),
+  confirmUpiBillPayment: (id) => apiRequest(`/bills/${id}/upi/confirm`, { method: 'POST' }),
   getMyComplaints: () => apiRequest('/complaints/my'),
   getMyComplaint: (id) => apiRequest(`/complaints/my/${id}`),
   createComplaint: (body) => apiRequest('/complaints', { method: 'POST', body: JSON.stringify(body) }),

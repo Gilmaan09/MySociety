@@ -3,7 +3,8 @@ const {
   createSociety,
   getSociety,
   getMySociety,
-  updateSociety
+  updateSociety,
+  removeSocietyQr,
 } = require('../controllers/societyController')
 
 const { authMiddleware, authorizeRoles } = require('../middleware/authMiddleware')
@@ -16,6 +17,7 @@ const authenticatedUser = [authMiddleware]
 
 router.get('/my-society', ...authenticatedUser, getMySociety)
 router.get('/:id', ...adminOnly, getSociety)
+router.delete('/:id/payment-qr', ...adminOnly, removeSocietyQr)
 router.put('/:id', ...adminOnly, updateSociety)
 
 module.exports = router

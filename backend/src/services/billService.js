@@ -1,5 +1,6 @@
 const Flat = require('../models/Flat')
 const MaintenanceBill = require('../models/MaintenanceBill')
+const Payment = require('../models/Payment')
 const { notifyFlatResidents } = require('./notificationService')
 
 async function createBill({ societyId, createdBy, data }) {
@@ -43,7 +44,10 @@ async function listAdminBills(societyId, query = {}) {
   if (query.billingPeriod) filter.billingPeriod = query.billingPeriod
   if (query.status) filter.status = query.status
   if (query.flatId) filter.flatId = query.flatId
-  return MaintenanceBill.find(filter).populate({ path: 'flatId', populate: { path: 'wingId' } }).sort({ billingPeriod: -1, createdAt: -1 })
+  const bills = await MaintenanceBill.find(filter).populate({ path: 'flatId', populate: { path: 'wingId' } }).sort({ billingPeriod: -1, createdAt: -1 })
+  const payments = await Payment.find({ societyId, billId: { $in: bills.map((bill) => bill._id) } }).select('billId status paymentMethod upiReference paidAt')
+  const paymentByBill = new Map(payments.map((payment) => [String(payment.billId), payment]))
+  return bills.map((bill) => ({ ...bill.toObject(), payment: paymentByBill.get(String(bill._id)) || null }))
 }
 
 async function listResidentBills(user) {

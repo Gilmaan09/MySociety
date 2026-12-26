@@ -360,6 +360,65 @@
     font-size: 13px;
 }
 
+.resident-upi-qr {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    padding: 8px;
+    border: 1px solid #e3e8e4;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.upi-payee-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.upi-payee-row strong {
+    color: #35464e;
+    overflow-wrap: anywhere;
+}
+
+.upi-payee-row button {
+    padding: 6px 9px;
+    font-size: 10px;
+}
+
+.upi-reference-form,
+.upi-submission-note {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 16px;
+    border: 1px solid #e8e6df;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.upi-reference-form label,
+.upi-submission-note strong {
+    color: #35464e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.upi-reference-form input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d9d5d1;
+    border-radius: 7px;
+    color: #25384b;
+    background: #fcfbf9;
+}
+
+.upi-submission-note span {
+    color: #64748b;
+    font-size: 11px;
+}
+
 .receipt-payment-info {
     display: grid;
     grid-template-columns: auto 1fr;

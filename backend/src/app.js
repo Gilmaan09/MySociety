@@ -17,7 +17,6 @@ const notificationRoutes = require('./routes/notificationRoutes')
 const financeRoutes = require('./routes/financeRoutes')
 const reportsRoutes = require('./routes/reportsRoutes')
 const uploadRoutes = require('./routes/uploadRoutes')
-const { razorpayWebhook } = require('./controllers/billController')
 function createApp() {
   const app = express()
 
@@ -31,8 +30,6 @@ function createApp() {
       callback(null, !origin || allowedOrigins.includes(origin))
     },
   }))
-  // Razorpay webhook signatures are calculated from the exact request bytes.
-  app.post('/api/bills/razorpay/webhook', express.raw({ type: 'application/json' }), razorpayWebhook)
   app.use(express.json())
   app.use('/api/uploads', uploadRoutes)
 

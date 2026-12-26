@@ -8,6 +8,8 @@ const societySchema = new mongoose.Schema(
     totalFlats: { type: Number, default: 0, min: 0 },
     contactEmail: { type: String, trim: true, lowercase: true },
     contactPhone: { type: String, trim: true },
+    paymentUpiId: { type: String, trim: true, maxlength: 120, default: '' },
+    paymentQrUrl: { type: String, trim: true, maxlength: 500, default: '' },
     about: { type: String, trim: true, maxlength: 3000, default: '' },
     establishedAt: { type: Date },
     amenities: { type: [String], default: [] },
