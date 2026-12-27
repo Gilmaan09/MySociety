@@ -24,6 +24,7 @@ function confirmFlatReplacement(flatLabel, assignedResidents, replacementName) {
 
 export default function Residents() {
   const [residents, setResidents] = useState([])
+  const [residentCounts, setResidentCounts] = useState({ total: 0, owners: 0, tenants: 0 })
   const [wings, setWings] = useState([])
   const [flats, setFlats] = useState([])
 
@@ -37,8 +38,15 @@ export default function Residents() {
   const [editingId, setEditingId] = useState(null)
   const [error, setError] = useState('')
   const assignedResidents = residents.filter((resident) => resident.flatId)
-  const ownerCount = residents.filter((resident) => resident.role === 'OWNER').length
-  const tenantCount = residents.filter((resident) => resident.role === 'TENANT').length
+
+  function updateResidentCounts(allResidents) {
+    const assignedResidents = allResidents.filter((resident) => resident.flatId)
+    setResidentCounts({
+      total: assignedResidents.length,
+      owners: assignedResidents.filter((resident) => resident.role === 'OWNER').length,
+      tenants: assignedResidents.filter((resident) => resident.role === 'TENANT').length,
+    })
+  }
 
   async function loadResidents(nextFilters = filters) {
     try {
@@ -75,6 +83,7 @@ export default function Residents() {
       .then(([residentResult, wingResult, flatResult]) => {
         if (!cancelled) {
           setResidents(residentResult.residents)
+          updateResidentCounts(residentResult.residents)
           setWings(wingResult.wings)
           setFlats(flatResult.flats)
         }
@@ -162,8 +171,12 @@ export default function Residents() {
       setForm(emptyForm)
       setEditingId(null)
 
-      await loadResidents()
-      await loadFlats()
+      const [allResidentResult] = await Promise.all([
+        structureApi.getResidents(),
+        loadResidents(),
+        loadFlats(),
+      ])
+      updateResidentCounts(allResidentResult.residents)
     } catch (requestError) {
       if (requestError.code === 'FLAT_ALREADY_ASSIGNED' && (requestError.assignedResidents?.length || requestError.assignedResident)) {
         const assignedResidents = requestError.assignedResidents?.length
@@ -179,8 +192,12 @@ export default function Residents() {
           await submitResident(assignedResidents.map((resident) => resident.id))
           setForm(emptyForm)
           setEditingId(null)
-          await loadResidents()
-          await loadFlats()
+          const [allResidentResult] = await Promise.all([
+            structureApi.getResidents(),
+            loadResidents(),
+            loadFlats(),
+          ])
+          updateResidentCounts(allResidentResult.residents)
           return
         } catch (retryError) {
           setError(retryError.message)
@@ -192,11 +209,21 @@ export default function Residents() {
   }
 
   async function removeAssignment(resident) {
+    const flatLabel = getFlatLabel(resident.flatId || {})
+    const confirmed = window.confirm(
+      `Remove ${resident.name} (${resident.role.toLowerCase()}) from ${flatLabel}? Their account will remain active but become unassigned.`,
+    )
+    if (!confirmed) return
+
     try {
       await structureApi.removeResidentAssignment(resident._id)
 
-      await loadResidents()
-      await loadFlats()
+      const [allResidentResult] = await Promise.all([
+        structureApi.getResidents(),
+        loadResidents(),
+        loadFlats(),
+      ])
+      updateResidentCounts(allResidentResult.residents)
     } catch (requestError) {
       setError(requestError.message)
     }
@@ -229,7 +256,7 @@ export default function Residents() {
         </p>
       )}
 
-      <ManagementStats items={[{ label: 'Residents', value: residents.length }, { label: 'Owners', value: ownerCount }, { label: 'Tenants', value: tenantCount }]} />
+      <ManagementStats items={[{ label: 'Residents', value: residentCounts.total }, { label: 'Owners', value: residentCounts.owners }, { label: 'Tenants', value: residentCounts.tenants }]} />
 
       <div className="resident-toolbar">
 
