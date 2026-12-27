@@ -32,6 +32,12 @@ async function validateParkingIds(parkingIds, societyId) {
   return count === parkingIds.length
 }
 
+function isFloorWithinWing(floor, wing) {
+  const floorNumber = Number(floor)
+  const maximumFloor = Number(wing.totalFloors)
+  return Number.isInteger(floorNumber) && floorNumber >= 1 && floorNumber <= maximumFloor
+}
+
 async function applyAssignments(flat, data, societyId) {
   if (data.ownerId !== undefined) {
     const owner = await findAssignableUser(data.ownerId, 'OWNER', societyId)
@@ -62,6 +68,9 @@ async function createFlat(request, response, next) {
     if (!isValidId(wingId)) return response.status(400).json({ message: 'A valid wingId is required' })
     const wing = await Wing.findOne({ _id: wingId, societyId })
     if (!wing) return response.status(400).json({ message: 'Wing does not belong to this society' })
+    if (!isFloorWithinWing(request.body.floor, wing)) {
+      return response.status(400).json({ message: `Floor must be between 1 and ${wing.totalFloors} for ${wing.name}` })
+    }
     if (!(await validateParkingIds(parkingIds, societyId))) return response.status(400).json({ message: 'One or more parking slots are invalid or unavailable' })
 
     const data = pickFields(request.body, ['number', 'floor', 'type', 'area', 'ownerId', 'tenantId', 'parkingIds'])
@@ -125,8 +134,13 @@ async function updateFlat(request, response, next) {
     if (!flat) return response.status(404).json({ message: 'Flat not found' })
 
     const { wingId, ownerId, tenantId, parkingIds } = request.body
-    if (wingId !== undefined) {
-      if (!isValidId(wingId) || !(await Wing.exists({ _id: wingId, societyId }))) return response.status(400).json({ message: 'Wing does not belong to this society' })
+    const targetWingId = wingId === undefined ? flat.wingId : wingId
+    if (!isValidId(targetWingId)) return response.status(400).json({ message: 'A valid wingId is required' })
+    const targetWing = await Wing.findOne({ _id: targetWingId, societyId })
+    if (!targetWing) return response.status(400).json({ message: 'Wing does not belong to this society' })
+    const targetFloor = request.body.floor === undefined ? flat.floor : request.body.floor
+    if (!isFloorWithinWing(targetFloor, targetWing)) {
+      return response.status(400).json({ message: `Floor must be between 1 and ${targetWing.totalFloors} for ${targetWing.name}` })
     }
     if (!(await validateParkingIds(parkingIds, societyId))) return response.status(400).json({ message: 'One or more parking slots are invalid or unavailable' })
 

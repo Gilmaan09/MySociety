@@ -4,7 +4,7 @@ const wingSchema = new mongoose.Schema(
   {
     societyId: { type: mongoose.Schema.Types.ObjectId, ref: 'Society', required: true, index: true },
     name: { type: String, required: true, trim: true, maxlength: 50 },
-    totalFloors: { type: Number, default: 0, min: 0 },
+    totalFloors: { type: Number, default: 1, min: 1 },
     description: { type: String, trim: true, maxlength: 300 },
   },
   { timestamps: true },
