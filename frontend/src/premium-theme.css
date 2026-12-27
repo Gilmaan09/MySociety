@@ -1,0 +1,581 @@
+/* Shared visual system for the admin, resident, and security workspaces. */
+:root {
+  --ink: #182a3a;
+  --muted: #687987;
+  --line: #e1e8e5;
+  --paper: #f3f6f5;
+  --white: #ffffff;
+  --navy: #172d42;
+  --coral: #d66c56;
+  --coral-soft: #f9ece7;
+  --mint: #d8eee2;
+  --yellow: #e9bd58;
+  --blue: #9ec8dc;
+  --pink: #e9bac7;
+  --sans: Inter, "Segoe UI", Arial, sans-serif;
+  font: 14px/1.55 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #8dbda5;
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--navy);
+  letter-spacing: -.025em;
+}
+
+/* Admin workspace */
+.admin-shell {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.admin-sidebar {
+  color: #d7e0e6;
+  background: #172d42;
+  border-right-color: #263f54;
+}
+
+.admin-brand {
+  color: #fff;
+}
+
+.admin-brand > span:last-child > span {
+  color: #e99a7e;
+}
+
+.admin-label,
+.admin-nav-group > p {
+  color: #8fa2af;
+}
+
+.admin-nav-link,
+.admin-nav-group > a {
+  color: #becbd3;
+  border-radius: 9px;
+  transition: color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.admin-nav-link:hover,
+.admin-nav-group > a:hover {
+  color: #fff;
+  background: #203b51;
+}
+
+.admin-nav-link.active,
+.admin-nav-group > a.active {
+  color: #fff;
+  background: #28533f;
+  box-shadow: inset 3px 0 #8bc3a0;
+}
+
+.admin-nav-link span {
+  color: #a9c6b5;
+}
+
+.admin-signout {
+  color: #c4d0d6;
+  border-top-color: #2b4356;
+}
+
+.admin-signout:hover {
+  color: #fff;
+}
+
+.admin-navbar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  min-height: 70px;
+  border-bottom-color: var(--line);
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(14px);
+}
+
+.admin-breadcrumb {
+  color: #83929b;
+}
+
+.admin-navbar strong {
+  color: var(--navy);
+}
+
+.admin-page {
+  color: var(--ink);
+  background: transparent;
+}
+
+.admin-header h1,
+.admin-welcome h1 {
+  color: var(--navy);
+  letter-spacing: -.04em;
+}
+
+.admin-header p:last-child,
+.admin-welcome > div > p:last-child {
+  color: var(--muted);
+}
+
+.page-kicker,
+.card-kicker,
+.admin-kicker {
+  color: #497b61;
+  letter-spacing: .13em;
+}
+
+/* Surfaces shared by dashboards, lists, forms, and detail pages */
+.admin-form,
+.structure-card,
+.admin-panel,
+.admin-stat-card,
+.fund-summary-card,
+.reports-card,
+.reports-table-wrap,
+.profile-card,
+.profile-summary-card,
+.resident-toolbar,
+.resident-table-wrap,
+.finance-table-wrap,
+.announcement-card,
+.complaint-row,
+.resident-visitors-panel,
+.resident-visitor-card,
+.resident-bill,
+.resident-bill-summary article,
+.resident-cards > a,
+.resident-cards > article,
+.resident-flat-panel,
+.resident-parking-card,
+.watchman-duty-card,
+.watchman-summary-card,
+.watchman-profile-panel,
+.watchman-visitor-card,
+.attendance-table-wrapper,
+.complaint-create-card,
+.complaint-list-panel,
+.community-post-card,
+.about-society-page .society-photo-card,
+.about-society-page .society-feature-panel {
+  border-color: var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(27, 48, 58, .045);
+}
+
+.admin-form,
+.structure-card,
+.admin-panel,
+.profile-card,
+.watchman-duty-card,
+.watchman-profile-panel,
+.complaint-create-card {
+  padding: 24px;
+}
+
+.admin-stat-card,
+.fund-summary-card,
+.reports-card,
+.watchman-summary-card {
+  padding: 20px;
+}
+
+.admin-form h2,
+.admin-panel h2,
+.watchman-duty-card h2,
+.watchman-profile-panel h2 {
+  color: var(--navy);
+}
+
+.admin-stat-card > strong,
+.fund-summary-card > strong,
+.watchman-summary-card strong {
+  color: #1d3c4c;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-stat-card.coral,
+.admin-stat-card.mint {
+  border-color: #dce9e1;
+  background: #f5faf6;
+}
+
+.fund-summary-card.balance-card {
+  border-color: #234c3b;
+  background: #1d4938;
+}
+
+.admin-primary-action,
+.admin-secondary-action,
+.primary-button {
+  border: 1px solid #2d7657;
+  border-radius: 9px;
+  color: #fff;
+  background: #2d7657;
+  box-shadow: 0 3px 8px rgba(34, 96, 68, .12);
+  transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+}
+
+.admin-primary-action:hover,
+.admin-secondary-action:hover,
+.primary-button:hover:not(:disabled) {
+  color: #fff;
+  background: #245f46;
+  box-shadow: 0 5px 14px rgba(34, 96, 68, .18);
+  transform: translateY(-1px);
+}
+
+.secondary-button,
+.outline-button,
+.wide-button,
+.resident-signout,
+.watchman-signout {
+  border: 1px solid #d7e1dc;
+  border-radius: 9px;
+  color: #365a4b;
+  background: #fff;
+  transition: color .16s ease, border-color .16s ease, background .16s ease;
+}
+
+.secondary-button:hover,
+.outline-button:hover,
+.wide-button:hover,
+.resident-signout:hover {
+  border-color: #83ad96;
+  color: #245f46;
+  background: #f5faf6;
+}
+
+.danger-button {
+  border-radius: 9px;
+}
+
+/* Forms and data tables */
+.admin-form input,
+.admin-form textarea,
+.admin-form select,
+.resident-page input,
+.resident-page textarea,
+.resident-page select,
+.watchman-content input,
+.watchman-content textarea,
+.watchman-content select,
+.login-card input,
+.login-card textarea,
+.login-card select,
+.opening-balance-form input,
+.finance-entry-form input,
+.finance-entry-form select,
+.resident-toolbar input,
+.resident-toolbar select,
+.reports-toolbar input,
+.reports-toolbar select {
+  border: 1px solid #d9e2de;
+  border-radius: 9px;
+  color: #243a48;
+  background: #fbfcfb;
+  box-shadow: inset 0 1px 2px rgba(23, 45, 66, .025);
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus,
+.admin-form select:focus,
+.resident-page input:focus,
+.resident-page textarea:focus,
+.resident-page select:focus,
+.watchman-content input:focus,
+.watchman-content textarea:focus,
+.watchman-content select:focus,
+.login-card input:focus,
+.login-card textarea:focus,
+.login-card select:focus {
+  border-color: #6ea584;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(83, 145, 107, .13);
+}
+
+.admin-form label,
+.resident-page label,
+.watchman-content label,
+.login-card label {
+  color: #506574;
+  font-weight: 650;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th {
+  color: #627682;
+  background: #f5f8f6;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+
+td {
+  color: #334a58;
+}
+
+tbody tr:hover td {
+  background: #f8fbf9;
+}
+
+/* Resident workspace */
+.resident-layout-shell,
+.resident-page,
+.resident-visitors,
+.resident-watchmen-page,
+.community-page,
+.complaint-create-page,
+.about-society-page {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.resident-topbar {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  color: #e5ecef;
+  border-bottom-color: #294258;
+  background: #172d42;
+  box-shadow: 0 4px 16px rgba(16, 35, 50, .11);
+}
+
+.resident-topbar-main > strong {
+  color: #fff;
+}
+
+.resident-topbar-main > strong span {
+  color: #e99a7e;
+}
+
+.resident-topbar nav a {
+  color: #c5d1d8;
+  border-radius: 8px;
+}
+
+.resident-topbar nav a:hover,
+.resident-topbar nav a.active {
+  color: #fff;
+  background: #28533f;
+}
+
+.resident-page h1,
+.resident-watchmen-header h1,
+.community-header h1,
+.complaint-create-heading h1 {
+  color: var(--navy);
+  letter-spacing: -.04em;
+}
+
+.resident-intro,
+.resident-watchmen-header p:not(.page-kicker),
+.community-header > p:last-child {
+  color: var(--muted);
+}
+
+.resident-hero {
+  border: 1px solid #285940;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #1c4938, #2f7155);
+  box-shadow: 0 12px 30px rgba(28, 73, 56, .15);
+}
+
+.resident-primary-action,
+.watchman-call-button {
+  border-radius: 9px;
+}
+
+.resident-cards > a:hover,
+.resident-bill:hover,
+.resident-visitor-card:hover,
+.watchman-visitor-card:hover {
+  border-color: #9bbca8;
+  box-shadow: 0 12px 28px rgba(27, 72, 50, .09);
+  transform: translateY(-2px);
+}
+
+.resident-topbar .notification,
+.watchman-navbar .notification {
+  color: #e7eff1;
+}
+
+.resident-mobile-menu-heading {
+  color: var(--navy);
+}
+
+/* Security workspace */
+.watchman-shell {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.watchman-sidebar {
+  background: #172d42;
+}
+
+.watchman-brand .brand-mark {
+  color: #fff;
+  background: #2d7657;
+}
+
+.watchman-sidebar nav a {
+  color: #c5d1d8;
+  border-radius: 9px;
+  transition: background .16s ease, color .16s ease;
+}
+
+.watchman-sidebar nav a:hover,
+.watchman-sidebar nav a.active {
+  color: #fff;
+  background: #28533f;
+}
+
+.watchman-navbar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  border-bottom-color: var(--line);
+  background: rgba(255, 255, 255, .95);
+  backdrop-filter: blur(14px);
+}
+
+.watchman-content {
+  background: var(--paper);
+}
+
+.watchman-dashboard h1,
+.watchman-profile h1 {
+  color: var(--navy);
+  letter-spacing: -.04em;
+}
+
+.watchman-intro,
+.watchman-section-header p {
+  color: var(--muted);
+}
+
+.watchman-signout {
+  color: #e5ecef;
+  border-color: #365166;
+  background: #203b51;
+}
+
+/* Authentication and public entry screens */
+.login-page {
+  background: radial-gradient(ellipse at top left, #e7f0e9 0, transparent 48%), #f3f6f5;
+}
+
+.login-card {
+  border-color: #e2e9e5;
+  border-radius: 18px;
+  box-shadow: 0 20px 55px rgba(23, 45, 66, .11);
+}
+
+.login-brand {
+  color: var(--navy);
+}
+
+.login-brand span {
+  color: var(--coral);
+}
+
+.login-card h1 {
+  color: var(--navy);
+  letter-spacing: -.04em;
+}
+
+.login-card > p:not(.page-kicker) {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.login-card .primary-button {
+  border-radius: 10px;
+  background: #2d7657;
+  border-color: #2d7657;
+}
+
+.login-card .primary-button:hover:not(:disabled) {
+  background: #245f46;
+}
+
+.auth-close {
+  border-color: #e2e9e5;
+}
+
+.public-home {
+  font-family: var(--sans);
+}
+
+@media (max-width: 780px) {
+  .admin-navbar {
+    position: sticky;
+  }
+
+  .admin-page {
+    padding: 24px 18px;
+  }
+
+  .resident-topbar nav.is-open {
+    background: #172d42;
+  }
+
+  .resident-mobile-menu-heading {
+    color: #fff;
+  }
+
+  .resident-mobile-menu-heading strong span {
+    color: #e99a7e;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

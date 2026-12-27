@@ -52,6 +52,7 @@ import HomePage from './pages/HomePage'
 
 
 import './App.css'
+import './premium-theme.css'
 
 
 const navigation = [
