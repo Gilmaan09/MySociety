@@ -158,6 +158,11 @@
     font-weight: 800;
 }
 
+.resident-home-mark svg {
+    width: 25px;
+    height: 25px;
+}
+
 .resident-home-copy {
     display: grid;
     gap: 4px;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import NotificationBell from '../components/NotificationBell'
+import AnimatedPage from '../components/motion/AnimatedPage'
 import './watchman-layout.css'
 
 export default function WatchmanLayout() {
@@ -84,7 +85,7 @@ export default function WatchmanLayout() {
         </header>
 
         <main className="watchman-content">
-          <Outlet />
+          <AnimatedPage><Outlet /></AnimatedPage>
         </main>
       </main>
     </div>

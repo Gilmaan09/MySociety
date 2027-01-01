@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import Sidebar from '../components/admin/Sidebar'
 import AdminNavbar from '../components/admin/AdminNavbar'
+import AnimatedPage from '../components/motion/AnimatedPage'
 import './admin-layout.css'
 
 export default function AdminLayout() {
@@ -21,7 +22,7 @@ export default function AdminLayout() {
       {menuOpen && <button className="admin-drawer-backdrop" type="button" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)} />}
       <div className="admin-main">
         <AdminNavbar menuOpen={menuOpen} onMenuClick={() => setMenuOpen((open) => !open)} />
-        <main><Outlet /></main>
+        <main><AnimatedPage><Outlet /></AnimatedPage></main>
       </div>
     </div>
   )

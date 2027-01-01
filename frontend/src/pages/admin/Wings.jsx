@@ -4,14 +4,13 @@ import WingCard from '../../components/society/WingCard'
 import { structureApi } from '../../services/api'
 import './admin.css'
 
-const emptyWing = { name: '', totalFloors: 0, description: '' }
+const emptyWing = { name: '', totalFloors: 1, description: '' }
 
 export default function Wings() {
   const [wings, setWings] = useState([])
   const [form, setForm] = useState(emptyWing)
   const [editingId, setEditingId] = useState(null)
   const [error, setError] = useState('')
-  const totalFloors = wings.reduce((total, wing) => total + Number(wing.totalFloors || 0), 0)
 
   async function loadWings() { try { setWings((await structureApi.getWings()).wings) } catch (requestError) { setError(requestError.message) } }
   useEffect(() => {
@@ -32,12 +31,12 @@ export default function Wings() {
     <section className="admin-page management-page">
       <header className="admin-header"><div><p className="page-kicker">Society management</p><h1>Wings</h1><p>Create and maintain the buildings that make up your society.</p></div></header>
       {error && <p className="form-error">{error}</p>}
-      <ManagementStats items={[{ label: 'Buildings', value: wings.length }, { label: 'Total floors', value: totalFloors }]} />
+      <ManagementStats items={[{ label: 'Buildings', value: wings.length }]} />
       <div className="admin-layout">
         <form className="admin-form" onSubmit={saveWing}>
           <h2>{editingId ? 'Edit wing' : 'Add a wing'}</h2>
           <label>Wing name<input name="name" placeholder="Wing A" value={form.name} onChange={updateField} required /></label>
-          <label>Total floors<input name="totalFloors" type="number" min="0" value={form.totalFloors} onChange={updateField} /></label>
+          <label>Total floors<input name="totalFloors" type="number" min="1" value={form.totalFloors} onChange={updateField} required /></label>
           <label>Description<textarea name="description" value={form.description} onChange={updateField} /></label>
           <div className="form-actions"><button className="primary-button" type="submit">{editingId ? 'Save wing' : 'Add wing'}</button>{editingId && <button className="secondary-button" type="button" onClick={() => { setEditingId(null); setForm(emptyWing) }}>Cancel</button>}</div>
         </form>

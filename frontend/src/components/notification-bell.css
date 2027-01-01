@@ -103,6 +103,16 @@
     cursor: default;
 }
 
+.notification-retention-note {
+    margin: 0;
+    padding: 8px 14px;
+    border-bottom: 1px solid #eeefe9;
+    color: #84918a;
+    background: #fbfcfa;
+    font-size: 9px;
+    line-height: 1.45;
+}
+
 .notification-list {
     max-height: min(430px, 65vh);
     overflow: auto;

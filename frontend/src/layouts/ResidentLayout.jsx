@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import NotificationBell from '../components/NotificationBell'
+import AnimatedPage from '../components/motion/AnimatedPage'
 
 export default function ResidentLayout() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -83,8 +84,8 @@ export default function ResidentLayout() {
         {menuOpen && <button className="resident-drawer-backdrop" type="button" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)} />}
       </header>
 
-      <main>
-        <Outlet />
+        <main>
+        <AnimatedPage><Outlet /></AnimatedPage>
       </main>
     </div>
   )

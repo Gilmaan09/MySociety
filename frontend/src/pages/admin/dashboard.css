@@ -153,6 +153,18 @@
     background: #edd27b;
 }
 
+.activity-dot.activity-complaint {
+    background: #e97862;
+}
+
+.activity-dot.activity-resident {
+    background: #4f9a76;
+}
+
+.activity-dot.activity-flat {
+    background: #d6a947;
+}
+
 .activity-list article div {
     flex: 1;
 }
@@ -166,6 +178,21 @@
     margin: 3px 0 0;
     color: #9ba09e;
     font-size: 10px;
+}
+
+.activity-list time {
+    flex: 0 0 auto;
+    color: #89949a;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.activity-empty {
+    margin: 0;
+    padding: 17px 0 4px;
+    border-top: 1px solid #f0eeeb;
+    color: #89949a;
+    font-size: 12px;
 }
 
 .activity-list em {

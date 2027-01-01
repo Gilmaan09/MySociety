@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import StatCard from '../../components/admin/StatCard'
 import RecentActivity from '../../components/admin/RecentActivity'
+import Reveal from '../../components/motion/Reveal'
 import { structureApi } from '../../services/api'
 import './dashboard.css'
 
@@ -43,6 +44,7 @@ export default function Dashboard() {
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [activity, setActivity] = useState([])
 
   useEffect(() => {
     async function loadDashboardStats() {
@@ -78,6 +80,34 @@ export default function Dashboard() {
               complaint.status?.toUpperCase()
             )
         )
+
+        const recentItems = [
+          ...complaints.map((complaint) => ({
+            id: `complaint-${complaint._id}`,
+            title: `Complaint: ${complaint.title}`,
+            detail: `${complaint.residentId?.name || 'Resident'} · ${String(complaint.status || 'Open').replaceAll('_', ' ')}`,
+            createdAt: complaint.createdAt,
+            tone: 'activity-complaint',
+          })),
+          ...residents.map((resident) => ({
+            id: `resident-${resident._id}`,
+            title: `Resident added: ${resident.name}`,
+            detail: `${resident.role === 'TENANT' ? 'Tenant' : 'Owner'} account`,
+            createdAt: resident.createdAt,
+            tone: 'activity-resident',
+          })),
+          ...flats.map((flat) => ({
+            id: `flat-${flat._id}`,
+            title: `Flat added: ${flat.wingId?.name ? `${flat.wingId.name}-` : ''}${flat.number}`,
+            detail: 'Society property setup',
+            createdAt: flat.createdAt,
+            tone: 'activity-flat',
+          })),
+        ].filter((item) => item.createdAt && !Number.isNaN(new Date(item.createdAt).getTime()))
+          .sort((first, second) => new Date(second.createdAt) - new Date(first.createdAt))
+          .slice(0, 5)
+
+        setActivity(recentItems)
 
         setStats({
           flats: flats.length,
@@ -146,18 +176,19 @@ export default function Dashboard() {
       {/* STAT CARDS */}
       {/* ========================= */}
 
+      <Reveal>
       <section className="admin-stat-grid">
 
         <StatCard
           label="Total flats"
-          value={loading ? '...' : stats.flats}
+          value={loading ? null : stats.flats}
           detail="Flats in your society"
           tone="coral"
         />
 
         <StatCard
           label="Residents"
-          value={loading ? '...' : stats.residents}
+          value={loading ? null : stats.residents}
           detail="Owner and tenant accounts"
         />
 
@@ -165,7 +196,7 @@ export default function Dashboard() {
           label="Pending complaints"
           value={
             loading
-              ? '...'
+              ? null
               : stats.pendingComplaints
           }
           detail="Complaints awaiting action"
@@ -173,21 +204,23 @@ export default function Dashboard() {
 
         <StatCard
           label="Society fund"
-          value={loading ? '...' : new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(stats.fundBalance)}
+          value={loading ? null : stats.fundBalance}
           detail={stats.openingBalanceSet ? `${stats.fundTransactions} recorded transactions` : 'Opening balance not set'}
           tone="mint"
         />
 
       </section>
+      </Reveal>
 
 
       {/* ========================= */}
       {/* CONTENT */}
       {/* ========================= */}
 
+      <Reveal>
       <div className="admin-content-grid">
 
-        <RecentActivity />
+        <RecentActivity items={activity} loading={loading} />
 
         <section className="admin-panel admin-quick-panel">
 
@@ -196,24 +229,24 @@ export default function Dashboard() {
           </p>
 
           <h2>
-            Manage your society
+            Manage society setup
           </h2>
 
           <p>
-            Manage society details, wings, flats, parking
-            and resident accounts.
+            Set up wings and flats, then manage parking and resident accounts.
           </p>
 
           <Link
             className="admin-secondary-action"
-            to="/admin/society"
+            to="/admin/wings"
           >
-            Open society management
+            Manage wings and flats
           </Link>
 
         </section>
 
       </div>
+      </Reveal>
 
     </section>
   )

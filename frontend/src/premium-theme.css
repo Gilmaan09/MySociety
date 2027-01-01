@@ -547,6 +547,167 @@ tbody tr:hover td {
   font-family: var(--sans);
 }
 
+/* Small, purposeful motion shared by every workspace. */
+.app-page-transition {
+  animation: page-enter 220ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translate3d(0, 7px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.motion-reveal {
+  opacity: 0;
+  transform: translate3d(0, 13px, 0) scale(.995);
+  transition: opacity 420ms ease, transform 420ms cubic-bezier(.2, .75, .25, 1);
+}
+
+.motion-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.admin-stat-card,
+.management-stat,
+.resident-cards > a,
+.panel,
+.admin-panel,
+.structure-card,
+.announcement-card,
+.resident-hero {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.admin-stat-card:hover,
+.management-stat:hover,
+.resident-cards > a:hover,
+.panel:hover,
+.admin-panel:hover,
+.structure-card:hover,
+.announcement-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(23, 45, 66, .09);
+}
+
+.admin-stat-grid > *,
+.management-stats > *,
+.stats-grid > * {
+  animation: card-enter 420ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.admin-stat-grid > :nth-child(2),
+.management-stats > :nth-child(2),
+.stats-grid > :nth-child(2) { animation-delay: 45ms; }
+.admin-stat-grid > :nth-child(3),
+.management-stats > :nth-child(3),
+.stats-grid > :nth-child(3) { animation-delay: 90ms; }
+.admin-stat-grid > :nth-child(4),
+.management-stats > :nth-child(4),
+.stats-grid > :nth-child(4) { animation-delay: 135ms; }
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translate3d(0, 9px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+button,
+.admin-primary-action,
+.resident-primary-action,
+.resident-topbar nav a,
+.watchman-sidebar nav a {
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+button:not(:disabled):active,
+.admin-primary-action:active,
+.resident-primary-action:active {
+  transform: translateY(1px) scale(.985);
+}
+
+.admin-primary-action:hover,
+.resident-primary-action:hover {
+  box-shadow: 0 7px 18px rgba(45, 118, 87, .2);
+}
+
+.admin-drawer-backdrop,
+.resident-drawer-backdrop,
+.watchman-drawer-backdrop,
+.community-modal-backdrop {
+  animation: overlay-enter 180ms ease-out both;
+}
+
+@keyframes overlay-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.resident-topbar nav a,
+.watchman-sidebar nav a {
+  position: relative;
+}
+
+.resident-topbar nav a.active::after,
+.watchman-sidebar nav a.active::after {
+  position: absolute;
+  right: 10px;
+  bottom: 3px;
+  left: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  content: '';
+  transform: scaleX(1);
+  transform-origin: left;
+  animation: tab-indicator 180ms ease-out both;
+}
+
+@keyframes tab-indicator {
+  from { transform: scaleX(.25); opacity: .35; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+.motion-skeleton {
+  display: inline-block;
+  height: .85em;
+  max-width: 100%;
+  border-radius: 5px;
+  background: linear-gradient(100deg, #e9eeeb 25%, #f7f9f8 42%, #e9eeeb 62%);
+  background-size: 220% 100%;
+  animation: skeleton-shimmer 1.25s ease-in-out infinite;
+  vertical-align: -.04em;
+}
+
+.stat-value-skeleton { height: 1.1em; }
+
+@keyframes skeleton-shimmer {
+  to { background-position-x: -220%; }
+}
+
+.form-error,
+.profile-notice,
+.announcement-success,
+[role="status"] {
+  animation: feedback-enter 220ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+@keyframes feedback-enter {
+  from { opacity: 0; transform: translate3d(0, 5px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  border: 0;
+}
+
 @media (max-width: 780px) {
   .admin-navbar {
     position: sticky;

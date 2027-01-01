@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { structureApi } from '../../services/api'
+import Reveal from '../../components/motion/Reveal'
 import './resident.css'
 
 export default function Dashboard() {
@@ -117,8 +118,14 @@ export default function Dashboard() {
       {/* HOME SUMMARY */}
       {/* ========================= */}
 
+      <Reveal>
       <section className="resident-hero">
-        <span className="resident-home-mark" aria-hidden="true">S</span>
+        <span className="resident-home-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m3.5 10 8.5-7 8.5 7" />
+            <path d="M5.5 9v11h13V9M9.5 20v-6h5v6" />
+          </svg>
+        </span>
         <div className="resident-home-copy">
           <span className="resident-home-eyebrow">Your home</span>
           <strong>{flat ? `${flat.wingId?.name}-${flat.number}` : 'Flat not assigned'}</strong>
@@ -130,12 +137,14 @@ export default function Dashboard() {
         </div>
         {flat && <Link className="resident-home-link" to="/resident/my-flat">View flat details <span aria-hidden="true">→</span></Link>}
       </section>
+      </Reveal>
 
 
       {/* ========================= */}
       {/* RESIDENT CARDS */}
       {/* ========================= */}
 
+      <Reveal>
       <div className="resident-cards">
 
         {/* MY FLAT */}
@@ -214,6 +223,7 @@ export default function Dashboard() {
         </Link>
 
       </div>
+      </Reveal>
 
 
       {/* ========================= */}

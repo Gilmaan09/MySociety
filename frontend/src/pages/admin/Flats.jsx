@@ -7,7 +7,7 @@ import './admin.css'
 const emptyFlat = {
   wingId: '',
   number: '',
-  floor: 0,
+  floor: 1,
   type: '',
   area: '',
   parkingIds: []
@@ -19,6 +19,7 @@ export default function Flats() {
   const [form, setForm] = useState(emptyFlat)
   const [editingId, setEditingId] = useState(null)
   const [error, setError] = useState('')
+  const selectedWing = wings.find((wing) => wing._id === form.wingId)
 
   async function loadData() {
     try {
@@ -71,7 +72,7 @@ export default function Flats() {
     setForm({
       wingId: flat.wingId?._id || '',
       number: flat.number,
-      floor: flat.floor,
+      floor: Math.max(1, Number(flat.floor) || 1),
       type: flat.type || '',
       area: flat.area || '',
       parkingIds:
@@ -215,11 +216,16 @@ export default function Flats() {
               <input
                 name="floor"
                 type="number"
-                min="0"
+                min="1"
+                max={selectedWing?.totalFloors ?? 1}
+                disabled={!selectedWing || Number(selectedWing.totalFloors) < 1}
                 value={form.floor}
                 onChange={updateField}
                 required
               />
+              {selectedWing && Number(selectedWing.totalFloors) > 0
+                ? <small className="floor-limit-hint">Choose a floor from 1 to {selectedWing.totalFloors}.</small>
+                : selectedWing && <small className="floor-limit-hint">Set this wing’s total floors before adding flats.</small>}
             </label>
 
           </div>

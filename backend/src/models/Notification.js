@@ -35,5 +35,8 @@ const notificationSchema = new mongoose.Schema(
 notificationSchema.index({ recipientId: 1, eventKey: 1 }, { unique: true })
 notificationSchema.index({ recipientId: 1, readAt: 1, createdAt: -1 })
 notificationSchema.index({ societyId: 1, createdAt: -1 })
+// Keep read notifications for a month so residents can revisit them; unread
+// notifications have readAt: null and are not expired by this TTL index.
+notificationSchema.index({ readAt: 1 }, { expireAfterSeconds: 30 * 24 * 60 * 60 })
 
 module.exports = mongoose.model('Notification', notificationSchema)

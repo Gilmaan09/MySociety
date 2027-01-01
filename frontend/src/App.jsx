@@ -49,6 +49,7 @@ import AdminWatchmanAttendance from './pages/admin/WatchmanAttendance'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import HomePage from './pages/HomePage'
+import AnimatedPage from './components/motion/AnimatedPage'
 
 
 import './App.css'
@@ -582,7 +583,7 @@ function RoleRoute({ roles, children }) {
 
 
 function HomeRoute() {
-  return <HomePage />
+  return <AnimatedPage><HomePage /></AnimatedPage>
 }
 
 
@@ -593,17 +594,17 @@ function App() {
 
       <Route
         path="/preview"
-        element={<DashboardHome />}
+        element={<AnimatedPage><DashboardHome /></AnimatedPage>}
       />
 
       <Route
         path="/login"
-        element={<Login />}
+        element={<AnimatedPage><Login /></AnimatedPage>}
       />
 
       <Route
         path="/register"
-        element={<Register />}
+        element={<AnimatedPage><Register /></AnimatedPage>}
       />
 
       {/* ADMIN ROUTES */}

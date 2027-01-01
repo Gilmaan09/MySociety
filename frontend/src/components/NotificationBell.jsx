@@ -53,11 +53,35 @@ export default function NotificationBell() {
     } catch (requestError) { setError(requestError.message) }
   }
 
-  return <div className="notification-control">
-    <button className="notification-trigger" type="button" aria-label={`Notifications${unreadCount ? `, ${unreadCount} unread` : ''}`} aria-expanded={isOpen} onClick={openInbox}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></svg>
-      {unreadCount > 0 && <span className="notification-count">{unreadCount > 99 ? '99+' : unreadCount}</span>}
-    </button>
-    {isOpen && <section className="notification-popover" aria-label="Notifications inbox"><header><div><strong>Notifications</strong><small>{unreadCount} unread</small></div><button type="button" onClick={markAllRead} disabled={!unreadCount}>Mark all read</button></header>{error && <p className="notification-error">{error}</p>}<div className="notification-list">{notifications.map((notification) => <button type="button" className={`notification-item ${notification.readAt ? 'read' : 'unread'}`} key={notification._id} onClick={() => openNotification(notification)}><span className="notification-dot" /><span className="notification-copy"><strong>{notification.title}</strong><span>{notification.message}</span><small>{new Date(notification.createdAt).toLocaleString()}</small></span></button>)}{notifications.length === 0 && !error && <p className="notification-empty">You’re all caught up.</p>}</div></section>}
-  </div>
+  return (
+    <div className="notification-control">
+      <button className="notification-trigger" type="button" aria-label={`Notifications${unreadCount ? `, ${unreadCount} unread` : ''}`} aria-expanded={isOpen} onClick={openInbox}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></svg>
+        {unreadCount > 0 && <span className="notification-count">{unreadCount > 99 ? '99+' : unreadCount}</span>}
+      </button>
+      {isOpen && (
+        <section className="notification-popover" aria-label="Notifications inbox">
+          <header>
+            <div><strong>Notifications</strong><small>{unreadCount} unread</small></div>
+            <button type="button" onClick={markAllRead} disabled={!unreadCount}>Mark all read</button>
+          </header>
+          <p className="notification-retention-note">Read notifications clear after 30 days. Unread notifications stay until you read them.</p>
+          {error && <p className="notification-error">{error}</p>}
+          <div className="notification-list">
+            {notifications.map((notification) => (
+              <button type="button" className={`notification-item ${notification.readAt ? 'read' : 'unread'}`} key={notification._id} onClick={() => openNotification(notification)}>
+                <span className="notification-dot" />
+                <span className="notification-copy">
+                  <strong>{notification.title}</strong>
+                  <span>{notification.message}</span>
+                  <small>{new Date(notification.createdAt).toLocaleString()}</small>
+                </span>
+              </button>
+            ))}
+            {notifications.length === 0 && !error && <p className="notification-empty">You’re all caught up.</p>}
+          </div>
+        </section>
+      )}
+    </div>
+  )
 }
